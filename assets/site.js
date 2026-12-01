@@ -33,6 +33,8 @@
 
   var container = document.getElementById('posts');
   if (!container) return;
+  var itemSingular = container.dataset.collection === 'projects' ? 'project' : 'post';
+  var itemPlural = container.dataset.collection === 'projects' ? 'projects' : 'posts';
   var cards = Array.from(container.querySelectorAll('.post'));
   var form = document.getElementById('filters');
   var search = document.getElementById('search');
@@ -90,10 +92,10 @@
     });
     cards.forEach(function (card) {card.hidden = true;});
     matches.forEach(function (card,index) {card.hidden=index>=limit;container.appendChild(card);});
-    count.textContent = matches.length === 0 ? '0 posts' : 'Showing '+Math.min(limit,matches.length)+' of '+matches.length+' posts';
+    count.textContent = matches.length === 0 ? '0 '+itemPlural : 'Showing '+Math.min(limit,matches.length)+' of '+matches.length+' '+(matches.length === 1 ? itemSingular : itemPlural);
     document.getElementById('empty-state').hidden = matches.length > 0;
     more.hidden = matches.length <= limit;
-    more.textContent = 'Load more posts ('+Math.max(0,matches.length-limit)+') ↓';
+    more.textContent = 'Load more '+itemPlural+' ('+Math.max(0,matches.length-limit)+') ↓';
     clear.hidden = !query && !topics.length && !(section && section.value) && sort.value === 'newest';
     document.getElementById('selected-count').textContent = topics.length ? '('+topics.length+')' : '';
     active.replaceChildren();
