@@ -68,17 +68,23 @@ function navigation(active) {
   const link = (id,label,url,icon) => '<a href="'+url+'"'+(active===id?' aria-current="page"':'')+'><span class="nav-icon" aria-hidden="true">'+icon+'</span>'+label+'</a>';
   return '<nav class="sidebar" aria-label="Main navigation"><div class="nav-group primary-nav">'+link('feed','Feed','index.html','≡')+link('topics','Topics','topics.html','#')+'</div><p class="nav-caption">EXPLORE MY ACTIVITIES</p><div class="nav-group collection-nav">'+data.sections.map((s,i)=>link(s.id,esc(s.label),s.id+'.html',['▤','⌘','◇','◎'][i])).join('')+'</div><div class="sidebar-bottom"><span class="availability-dot"></span> Ideas into practice.<p>AI, data & the systems<br>that bring them together.</p><a href="mailto:corrado.de.bari@oracle.com">Get in touch ↗</a></div></nav>';
 }
+function collectionLabels(section) {
+  return {
+    projects: { search: 'Search Projects', singular: 'project', plural: 'projects' },
+    training: { search: 'Search Training', singular: 'training course', plural: 'training courses' },
+    initiatives: { search: 'Search Initiatives', singular: 'initiative', plural: 'initiatives' }
+  }[section] || { search: 'Search posts', singular: 'post', plural: 'posts' };
+}
 function filters(section) {
-  const searchLabel = section === 'projects' ? 'Search Projects' : 'Search posts';
-  const noun = section === 'projects' ? 'projects' : 'posts';
+  const { search: searchLabel, plural: noun } = collectionLabels(section);
   return '<form class="filter-bar" id="filters" role="search" hidden><label class="search-field"><span aria-hidden="true">⌕</span><span class="sr-only">'+searchLabel+'</span><input id="search" type="search" placeholder="'+searchLabel+'…" autocomplete="off" maxlength="200"></label><details class="topic-filter"><summary>Topics <span id="selected-count"></span><span aria-hidden="true">⌄</span></summary><fieldset><legend>Filter by topic</legend>'+data.topics.map(t=>'<label><input type="checkbox" name="topic" value="'+t.id+'">'+esc(t.title)+'</label>').join('')+'</fieldset></details>'+
     '<label class="select-field sort-field"><span class="sr-only">Sort '+noun+'</span><select id="sort"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="title">Title A–Z</option></select></label></form><div class="results-toolbar"><p id="result-count" role="status" aria-live="polite"></p><button id="clear-filters" class="text-button" type="button" hidden>Clear filters</button></div><div id="active-filters" class="active-filters"></div>';
 }
 const sorted = [...data.posts].sort((a,b)=>(b.updated||'').localeCompare(a.updated||''));
 function collection(section) {
   const posts = sorted.filter(p=>p.section===section);
-  const noun = section === 'projects' ? 'projects' : 'posts';
-  return filters(section)+'<div id="posts" data-collection="'+(section||'')+'">'+posts.map(card).join('\n')+'</div><div id="empty-state" class="empty-state" hidden><span aria-hidden="true">⌕</span><h2>No '+noun+' found</h2><p>Try another topic or a shorter search.</p><button class="outline-button" id="reset-empty" type="button">Clear filters</button></div><button id="load-more" class="load-more" type="button" hidden>Load more '+noun+' <span aria-hidden="true">↓</span></button><noscript><p class="notice">All '+noun+' are listed below. Enable JavaScript to search and filter them.</p></noscript>';
+  const { singular, plural: noun } = collectionLabels(section);
+  return filters(section)+'<div id="posts" data-collection="'+(section||'')+'" data-item-singular="'+singular+'" data-item-plural="'+noun+'">'+posts.map(card).join('\n')+'</div><div id="empty-state" class="empty-state" hidden><span aria-hidden="true">⌕</span><h2>No '+noun+' found</h2><p>Try another topic or a shorter search.</p><button class="outline-button" id="reset-empty" type="button">Clear filters</button></div><button id="load-more" class="load-more" type="button" hidden>Load more '+noun+' <span aria-hidden="true">↓</span></button><noscript><p class="notice">All '+noun+' are listed below. Enable JavaScript to search and filter them.</p></noscript>';
 }
 function topicDirectory() {
   return '<label class="topic-search search-field" hidden><span aria-hidden="true">⌕</span><span class="sr-only">Search topics</span><input id="topic-search" type="search" placeholder="Find a topic…"></label><div class="topic-directory">'+data.topics.map((topic,i)=>{

@@ -33,8 +33,8 @@
 
   var container = document.getElementById('posts');
   if (!container) return;
-  var itemSingular = container.dataset.collection === 'projects' ? 'project' : 'post';
-  var itemPlural = container.dataset.collection === 'projects' ? 'projects' : 'posts';
+  var itemSingular = container.dataset.itemSingular || (container.dataset.collection === 'projects' ? 'project' : 'post');
+  var itemPlural = container.dataset.itemPlural || (container.dataset.collection === 'projects' ? 'projects' : 'posts');
   var cards = Array.from(container.querySelectorAll('.post'));
   var form = document.getElementById('filters');
   var search = document.getElementById('search');
