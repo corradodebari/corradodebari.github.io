@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://corradodebari.github.io/</loc>
-    <lastmod>2026-06-30</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -89,4 +89,11 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
+  <url><loc>https://corradodebari.github.io/topics.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://corradodebari.github.io/about.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://corradodebari.github.io/papers.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://corradodebari.github.io/platforms.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://corradodebari.github.io/training.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://corradodebari.github.io/channels.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://corradodebari.github.io/initiatives.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
 </urlset>

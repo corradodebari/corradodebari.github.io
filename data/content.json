@@ -1,0 +1,1067 @@
+{
+  "sections": [
+    {
+      "id": "papers",
+      "title": "Papers",
+      "label": "Papers",
+      "description": "Articles, tutorials and practical guides for building with AI."
+    },
+    {
+      "id": "platforms",
+      "title": "Platforms/Demos Contributions",
+      "label": "Platforms / Demos",
+      "description": "Platforms, open-source projects and demos I contribute to."
+    },
+    {
+      "id": "training",
+      "title": "Training and Certifications",
+      "label": "Training",
+      "description": "A continuing journey through AI, machine learning and cloud technologies."
+    },
+    {
+      "id": "channels",
+      "title": "AI posts by channels",
+      "label": "Channels",
+      "description": "Find my articles and contributions across the web."
+    },
+    {
+      "id": "initiatives",
+      "title": "Main initiatives on AI/ML in last years",
+      "label": "Initiatives",
+      "description": "Talks, workshops, webinars and initiatives from the past few years."
+    }
+  ],
+  "topics": [
+    {
+      "id": "oracle-ai-database",
+      "title": "Oracle AI Database",
+      "description": "AI capabilities, agents and applications built around Oracle Database."
+    },
+    {
+      "id": "agents",
+      "title": "AI Agents & Multi-Agent Systems",
+      "description": "Autonomous agents, collaboration and practical agent architectures."
+    },
+    {
+      "id": "rag",
+      "title": "RAG & Retrieval",
+      "description": "Grounding AI responses in documents and enterprise knowledge."
+    },
+    {
+      "id": "vectors",
+      "title": "Vector Search & Embeddings",
+      "description": "Semantic search, similarity and vector representations."
+    },
+    {
+      "id": "graphs",
+      "title": "Knowledge Graphs & GraphRAG",
+      "description": "Knowledge extraction, property graphs and connected retrieval."
+    },
+    {
+      "id": "mcp",
+      "title": "MCP & Tool Integration",
+      "description": "Connecting agents to tools, databases and external services."
+    },
+    {
+      "id": "workflows",
+      "title": "Workflow Orchestration",
+      "description": "MicroTx workflows, custom workers and human-in-the-loop processes."
+    },
+    {
+      "id": "private-ai",
+      "title": "Private AI & Local Models",
+      "description": "Private deployments and locally hosted AI models."
+    },
+    {
+      "id": "inference",
+      "title": "LLM Inference & Serving",
+      "description": "Model serving, vLLM and compatible inference endpoints."
+    },
+    {
+      "id": "spring-ai",
+      "title": "Java & Spring AI",
+      "description": "Java applications, Spring AI and enterprise AI services."
+    },
+    {
+      "id": "cloud-native",
+      "title": "Cloud Native & Microservices",
+      "description": "OBaaS, Kubernetes, cloud infrastructure and microservices."
+    },
+    {
+      "id": "nl2sql",
+      "title": "Natural Language to SQL",
+      "description": "Select AI and agents that turn questions into database queries."
+    },
+    {
+      "id": "evaluation",
+      "title": "AI Evaluation & Testing",
+      "description": "Evaluating responses, testing agents and improving reliability."
+    },
+    {
+      "id": "ai-development",
+      "title": "AI-Assisted Development",
+      "description": "Skills and practical workflows for developing with AI."
+    },
+    {
+      "id": "machine-learning",
+      "title": "Machine Learning & Data Science",
+      "description": "Predictive models, deep learning and applied data science."
+    }
+  ],
+  "posts": [
+    {
+      "id": "papers-01",
+      "title": "Agents using Oracle AI Database Agent Engine & Private AI Services Container in Python",
+      "url": "https://corradodebari.github.io/private-ai.html",
+      "section": "papers",
+      "subtype": "",
+      "description": "Define the agent in Python, execute it in Oracle AI Database, and use private models for multilingual product discovery.",
+      "topics": [
+        "oracle-ai-database",
+        "agents",
+        "private-ai"
+      ],
+      "sourceFile": "private-ai.md",
+      "updated": "2026-11-27T16:31:01.211Z",
+      "thumbnail": "images/db-ai-engine/cover_db_agent.png",
+      "sourceHash": "23d02e7f894a6973dc2cc1a0aa669fccd066b5986b43045b4e712464ba4b8eaf"
+    },
+    {
+      "id": "papers-02",
+      "title": "Vibe Coding in Oracle MicroTx Workflows with a Codex/Claude Skill",
+      "url": "https://corradodebari.github.io/microtx-workflows-skill.html",
+      "section": "papers",
+      "subtype": "",
+      "description": "MicroTx Workflow Server skill for both Codex and Claude",
+      "topics": [
+        "workflows",
+        "ai-development",
+        "mcp"
+      ],
+      "sourceFile": "microtx-workflows-skill.md",
+      "updated": "2026-06-29T15:59:20.348Z",
+      "thumbnail": "images/cover-skill-microtx.png",
+      "sourceHash": "13c3d34de1a5382342550169ee093ed6549fd811857b0e2e2a24524a6fb6d9d0"
+    },
+    {
+      "id": "papers-03",
+      "title": "Knowledge Graph Extraction Multi-Agent Flow v1",
+      "url": "https://corradodebari.github.io/kg-extraction-design-v1.html",
+      "section": "papers",
+      "subtype": "",
+      "description": "This project builds a persistent knowledge graph from documents.",
+      "topics": [
+        "graphs",
+        "agents"
+      ],
+      "sourceFile": "kg-extraction-design-v1.md",
+      "updated": "2026-06-10T16:28:00.826Z",
+      "thumbnail": "images/kg-extraction-flow-v1.svg",
+      "sourceHash": "89e69f8b781d646311d2d01ad832a9f70d5b834f06ec6f0ade17eaa5c9afb21c"
+    },
+    {
+      "id": "papers-04",
+      "title": "OpenAI-Compatible Chat Gateway for MicroTx Workflow",
+      "url": "https://corradodebari.github.io/llm_chat_human_in_loop_rag_openai.html",
+      "section": "papers",
+      "subtype": "",
+      "description": "Build an OpenAI-compatible API gateway for Oracle MicroTx Workflow using Python FastAPI. Bridge any OpenAI client (including Open WebUI) to a RAG-powered chatbot workflow with streaming support.",
+      "topics": [
+        "workflows",
+        "inference"
+      ],
+      "sourceFile": "llm_chat_human_in_loop_rag_openai.md",
+      "updated": "2026-06-29T15:58:36.421Z",
+      "thumbnail": "images/llm_chat_openai_api.png",
+      "sourceHash": "33097d61baa2cf74c119a6c6328b1e4065d8843531858f0351fa47adf715d54a"
+    },
+    {
+      "id": "papers-05",
+      "title": "MicroTx Workflows: ChatBot/RAG examples",
+      "url": "https://corradodebari.github.io/llm_chat_human_in_loop.html",
+      "section": "papers",
+      "subtype": "",
+      "description": "Build an interactive RAG-powered chatbot using Oracle MicroTx Workflow with human-in-the-loop pattern. Step-by-step guide with vector store setup, prompt templates, and document ingestion.",
+      "topics": [
+        "rag",
+        "workflows"
+      ],
+      "sourceFile": "llm_chat_human_in_loop.md",
+      "updated": "2026-06-29T15:57:39.316Z",
+      "thumbnail": "images/CoverMicroTxChatbot.png",
+      "sourceHash": "c3b8e2b3bd59ee478e31be6622757ec3305cd81b7f37940e4119e004b60803c1"
+    },
+    {
+      "id": "papers-06",
+      "title": "MicroTx Workflows: simple custom workers",
+      "url": "https://corradodebari.github.io/microtx_workflow_worker.html",
+      "section": "papers",
+      "subtype": "",
+      "description": "Create custom workers for Oracle MicroTx Workflow. Guide to building Python and Java workers that extend workflow orchestration with custom task logic.",
+      "topics": [
+        "workflows"
+      ],
+      "sourceFile": "microtx_workflow_worker.md",
+      "updated": "2026-06-29T15:56:55.306Z",
+      "thumbnail": "images/microtx-custom-worker.png",
+      "sourceHash": "7a2fd4166291f449176c78d6d0e6ddda33b7a0dbe0c83fc7f342b8b8b52b30c3"
+    },
+    {
+      "id": "papers-07",
+      "title": "A Codex Skill for Building Knowledge Graphs for RAG on Oracle AI DB 26ai",
+      "url": "https://corradodebari.github.io/graphrag-oracle-builder.html",
+      "section": "papers",
+      "subtype": "",
+      "description": "A Codex Skill for Building Knowledge Graphs for RAG on Oracle AI DB 26ai. Starting from a document, drives the extraction of chunks, entities and relationship types and instance, create a property graph, populate, generate the vector embedding for vertexes, edges and chunks. Finally create a vector store Langchain compliant.",
+      "topics": [
+        "oracle-ai-database",
+        "rag",
+        "graphs",
+        "ai-development"
+      ],
+      "sourceFile": "graphrag-oracle-builder.md",
+      "updated": "2026-04-16T09:25:02.345Z",
+      "thumbnail": "images/graph/cover-graphrag-skill.png",
+      "sourceHash": "23f032c722e9f8e07eecbd131364ec20cc83d083ef30af2cfad585195f0fc89b"
+    },
+    {
+      "id": "papers-08",
+      "title": "Oracle SQL Property Graph Tutorial: build & query",
+      "url": "https://corradodebari.github.io/graphtutorial1.html",
+      "section": "papers",
+      "subtype": "",
+      "description": "Step-by-step tutorial on building and querying Oracle SQL Property Graphs. Learn how to create vertices, edges, query with SQL/PGQ pattern matching, and combine relational data with graph traversal using CROSS JOIN LATERAL in Oracle AI Database.",
+      "topics": [
+        "graphs"
+      ],
+      "sourceFile": "GraphTutorial1.md",
+      "updated": "2026-04-15T15:41:24.517Z",
+      "thumbnail": "images/graph_visual.png",
+      "sourceHash": "8a6c5c7cf8e5c1e42728022de02c8bfd1b5eea9eb38a3653de97ea08027fd656"
+    },
+    {
+      "id": "papers-09",
+      "title": "Similarity Search on Tabular Data with Natural Language Fields",
+      "url": "https://corradodebari.github.io/mix_tab_search.html",
+      "section": "papers",
+      "subtype": "",
+      "description": "Combine similarity search with traditional tabular queries on Oracle Database. Use Oracle AI Vector Search to find semantically similar records across structured and unstructured fields.",
+      "topics": [
+        "vectors",
+        "oracle-ai-database"
+      ],
+      "sourceFile": "mix_tab_search.md",
+      "updated": "2026-02-12T15:05:44.512Z",
+      "thumbnail": "images/topics/vectors.svg",
+      "sourceHash": "93cc60ae76fd831b893d10401b0b21ac3e826584649adc4812b7f2493a786712"
+    },
+    {
+      "id": "papers-10",
+      "title": "Automated NL2SQL testing",
+      "url": "https://corradodebari.github.io/automated_nl2sql_testing.html",
+      "section": "papers",
+      "subtype": "",
+      "description": "Automate evaluation and testing of NL2SQL pipelines. Benchmark natural language to SQL accuracy with structured test suites and automated scoring.",
+      "topics": [
+        "nl2sql",
+        "evaluation"
+      ],
+      "sourceFile": "automated_nl2sql_testing.html",
+      "updated": "2026-11-27T16:21:37.658Z",
+      "thumbnail": "images/topics/nl2sql.svg",
+      "sourceHash": "045555411dec99bc571e95a4ec9127dd184c8039bf12f38ce7331e2e338aac7e"
+    },
+    {
+      "id": "papers-11",
+      "title": "A NL2SQL Agent for Oracle DB in WayFlow with the SQLcl MCP server",
+      "url": "https://corradodebari.github.io/basic_agent_nl2sql.html",
+      "section": "papers",
+      "subtype": "",
+      "description": "Build a Natural Language to SQL agent for Oracle Database using WayFlow and the SQLcl MCP server. Convert natural language questions into SQL queries with AI agent orchestration.",
+      "topics": [
+        "oracle-ai-database",
+        "agents",
+        "mcp",
+        "nl2sql"
+      ],
+      "sourceFile": "basic_agent_nl2sql.html",
+      "updated": "2026-11-27T16:21:37.660Z",
+      "thumbnail": "images/topics/oracle-ai-database.svg",
+      "sourceHash": "4b87682aadc77fd87c04c79bbb9bb335d02756cb8327119c2e0962f508e81a24"
+    },
+    {
+      "id": "papers-12",
+      "title": "A Quoting Sales Agent in WayFlow with Oracle DB 26ai as vector store",
+      "url": "https://corradodebari.github.io/basic_agent.html",
+      "section": "papers",
+      "subtype": "",
+      "description": "Build a quoting sales AI agent using WayFlow with Oracle Database 26ai as vector store. Agentic workflow with RAG, tool use, and Oracle AI Vector Search.",
+      "topics": [
+        "agents",
+        "vectors",
+        "oracle-ai-database",
+        "rag"
+      ],
+      "sourceFile": "basic_agent.html",
+      "updated": "2026-11-27T16:21:37.659Z",
+      "thumbnail": "images/basic_agent.png",
+      "sourceHash": "c4e3f761e268deb477f7d4b49fd7770a418d7c17f31743b45600acd41a46f9a4"
+    },
+    {
+      "id": "papers-13",
+      "title": "Oracle AI Optimizer & Toolkit: running Spring AI microservices export to the Oracle Backend for Microservices and AI",
+      "url": "https://corradodebari.github.io/AI_SpringAI_RAG_OBAAS_Paper.html",
+      "section": "papers",
+      "subtype": "",
+      "description": "Deploy Spring AI RAG microservices from the Oracle AI Optimizer & Toolkit to the Oracle Backend for Microservices and AI (OBAAS). End-to-end guide for Kubernetes-based AI deployment.",
+      "topics": [
+        "spring-ai",
+        "cloud-native",
+        "rag"
+      ],
+      "sourceFile": "AI_SpringAI_RAG_OBAAS_Paper.md",
+      "updated": "2025-10-31T14:31:07.029Z",
+      "thumbnail": "images/obaas_cover.jpg",
+      "sourceHash": "5ece06c1cf9f6fe57944b1a7d531741f793465feeb8eeb9fd6b204df5b8af34d"
+    },
+    {
+      "id": "papers-14",
+      "title": "Exploring Spring AI for RAG as an Oracle AI Optimizer & Toolkit outcome",
+      "url": "https://corradodebari.github.io/spring_ai_paper.html",
+      "section": "papers",
+      "subtype": "",
+      "description": "Explore how to build a RAG application using Spring AI with Oracle AI Optimizer & Toolkit. Covers vector store integration, embeddings, and retrieval-augmented generation with Oracle Database.",
+      "topics": [
+        "spring-ai",
+        "rag",
+        "oracle-ai-database"
+      ],
+      "sourceFile": "AI_SpringAI_RAG_Paper_final.md",
+      "updated": "2025-10-31T13:39:34.619Z",
+      "thumbnail": "images/topics/rag.svg",
+      "sourceHash": "afb94156e0f735b838043393a485b4f192434d18d12fa8069f973da14aebcad3"
+    },
+    {
+      "id": "papers-15",
+      "title": "Try vLLM in the Oracle AI Optimizer & Toolkit",
+      "url": "https://corradodebari.github.io/vllm.html",
+      "section": "papers",
+      "subtype": "",
+      "description": "Deploy and run vLLM inference engine within the Oracle AI Optimizer & Toolkit. Step-by-step guide for serving open-source LLMs on Oracle Cloud Infrastructure with GPU support.",
+      "topics": [
+        "inference"
+      ],
+      "sourceFile": "vllm.md",
+      "updated": "2025-10-31T13:39:34.626Z",
+      "thumbnail": "images/vllm.png",
+      "sourceHash": "2609a2f8143e0a8f1f2082011d90a5a76e132368714a54972ba412769b338ab7"
+    },
+    {
+      "id": "papers-16",
+      "title": "Unlock Similarity Search on Tabular Data, with the Oracle DB23ai.",
+      "url": "https://github.com/corradodebari/vectorsearch/",
+      "section": "papers",
+      "subtype": "",
+      "description": "Similarity search on tabular data using Oracle Database 23ai, with examples and source code.",
+      "topics": [
+        "oracle-ai-database",
+        "vectors"
+      ],
+      "sourceFile": null,
+      "updated": null,
+      "thumbnail": "images/topics/oracle-ai-database.svg"
+    },
+    {
+      "id": "papers-17",
+      "title": "'select ai' setup on Oracle DB 23ai free docker container",
+      "url": "https://corradodebari.github.io/selectai.html",
+      "section": "papers",
+      "subtype": "",
+      "description": "Step-by-step guide to configure Oracle Select AI on an Oracle Database 23ai Free Docker container. Natural language to SQL queries using LLM integration.",
+      "topics": [
+        "oracle-ai-database",
+        "nl2sql"
+      ],
+      "sourceFile": "selectai_local_db.md",
+      "updated": "2026-03-28T12:04:57.740Z",
+      "thumbnail": "images/dalleSQL.jpeg",
+      "sourceHash": "8816884047f0b130a521c539de20c7f96d84180a172d7783be1701e19c68c765"
+    },
+    {
+      "id": "papers-18",
+      "title": "Let’s streaming with GenAI in Oracle DB23ai — Episode 2",
+      "url": "https://medium.com/@corradodebari/23-episode-2-974cf4339bfe",
+      "section": "papers",
+      "subtype": "",
+      "description": "The second part of a series on streaming generative AI responses with Oracle Database 23ai.",
+      "topics": [
+        "oracle-ai-database",
+        "inference"
+      ],
+      "sourceFile": null,
+      "updated": null,
+      "thumbnail": "images/topics/oracle-ai-database.svg"
+    },
+    {
+      "id": "papers-19",
+      "title": "Let’s streaming with GenAI in Oracle DB23ai",
+      "url": "https://medium.com/@corradodebari/lets-streaming-with-genai-in-oracle-db23ai-e0c7df32e9e9",
+      "section": "papers",
+      "subtype": "",
+      "description": "An introduction to streaming generative AI responses with Oracle Database 23ai.",
+      "topics": [
+        "oracle-ai-database",
+        "inference"
+      ],
+      "sourceFile": null,
+      "updated": null,
+      "thumbnail": "images/topics/oracle-ai-database.svg"
+    },
+    {
+      "id": "papers-20",
+      "title": "RAG Proof-of-concepts without risks — Let's deploy",
+      "url": "https://medium.com/@corradodebari/rag-proof-of-concepts-without-risks-part-3-69d30f2b1a29",
+      "section": "papers",
+      "subtype": "",
+      "description": "Part 3 of the RAG proof-of-concept series: deploying the application.",
+      "topics": [
+        "rag",
+        "evaluation"
+      ],
+      "sourceFile": null,
+      "updated": null,
+      "thumbnail": "images/topics/rag.svg"
+    },
+    {
+      "id": "papers-21",
+      "title": "RAG Proof-of-concepts without risks — Testbed",
+      "url": "https://medium.com/@corradodebari/rag-proof-of-concepts-without-risks-part-2-3122e9c38cba",
+      "section": "papers",
+      "subtype": "",
+      "description": "Part 2 of the RAG proof-of-concept series: setting up the testbed.",
+      "topics": [
+        "rag",
+        "evaluation"
+      ],
+      "sourceFile": null,
+      "updated": null,
+      "thumbnail": "images/topics/rag.svg"
+    },
+    {
+      "id": "papers-22",
+      "title": "RAG Proof-of-concepts without risks — Overview",
+      "url": "https://medium.com/@corradodebari/rag-proof-of-concepts-without-risks-9c2f7b4ddc0c",
+      "section": "papers",
+      "subtype": "",
+      "description": "An overview of the approach behind the RAG proof-of-concept series.",
+      "topics": [
+        "rag",
+        "evaluation"
+      ],
+      "sourceFile": null,
+      "updated": null,
+      "thumbnail": "images/topics/rag.svg"
+    },
+    {
+      "id": "papers-23",
+      "title": "Oracle Autonomus DB “Select AI” and Spring Boot to talk with your DB",
+      "url": "https://medium.com/@corradodebari/oracle-autonomus-db-select-ai-and-spring-boot-to-talk-with-your-db-62594aaf141a",
+      "section": "papers",
+      "subtype": "",
+      "description": "Connect Spring Boot to Oracle Autonomous Database Select AI for natural-language database questions.",
+      "topics": [
+        "oracle-ai-database",
+        "spring-ai",
+        "nl2sql"
+      ],
+      "sourceFile": null,
+      "updated": null,
+      "thumbnail": "images/topics/oracle-ai-database.svg"
+    },
+    {
+      "id": "papers-24",
+      "title": "Chat with the Oracle DB",
+      "url": "https://medium.com/@corradodebari/chat-with-the-oracle-db-4ed274130d17",
+      "section": "papers",
+      "subtype": "",
+      "description": "Explore a conversational approach to querying Oracle Database.",
+      "topics": [
+        "oracle-ai-database",
+        "nl2sql"
+      ],
+      "sourceFile": null,
+      "updated": null,
+      "thumbnail": "images/topics/oracle-ai-database.svg"
+    },
+    {
+      "id": "papers-25",
+      "title": "How to use ChatGPT/OpenAI APIs from Oracle Backend for Spring Boot/Parse",
+      "url": "https://medium.com/@corradodebari/how-to-use-chatgpt-openai-apis-from-oracle-backend-for-spring-boot-parse-5fcc0ffa4bcd",
+      "section": "papers",
+      "subtype": "",
+      "description": "Call OpenAI APIs from applications built with Oracle Backend for Spring Boot and Parse.",
+      "topics": [
+        "spring-ai",
+        "cloud-native"
+      ],
+      "sourceFile": null,
+      "updated": null,
+      "thumbnail": "images/topics/spring-ai.svg"
+    },
+    {
+      "id": "papers-26",
+      "title": "Add Machine Learning to Parse Platform through Oracle Autonomous DB",
+      "url": "https://medium.com/@corradodebari/add-machine-learning-functions-to-parse-platform-through-oracle-autonomous-db-1110c026e46e",
+      "section": "papers",
+      "subtype": "",
+      "description": "Connect Parse Platform applications to machine learning capabilities in Oracle Autonomous Database.",
+      "topics": [
+        "oracle-ai-database",
+        "cloud-native",
+        "machine-learning"
+      ],
+      "sourceFile": null,
+      "updated": null,
+      "thumbnail": "images/topics/oracle-ai-database.svg"
+    },
+    {
+      "id": "papers-27",
+      "title": "Predictive Maintenance with Machine Learning on Oracle Database 20c",
+      "url": "https://medium.com/data-science/predictive-maintenance-with-oracle-dbms-20c-3e9c5f5abefb",
+      "section": "papers",
+      "subtype": "",
+      "description": "Apply Oracle Database 20c machine learning capabilities to predictive maintenance.",
+      "topics": [
+        "oracle-ai-database",
+        "machine-learning"
+      ],
+      "sourceFile": null,
+      "updated": null,
+      "thumbnail": "images/topics/oracle-ai-database.svg"
+    },
+    {
+      "id": "papers-28",
+      "title": "Forecasting 2019 Novel Coronavirus (2019-nCoV) outbreak using Exponential Smoothing Algorithm for Time Series Data",
+      "url": "https://medium.com/@corradodebari/forecasting-2019-novel-coronavirus-2019-ncov-outbreak-using-exponential-smoothing-algorithm-for-7ede7f171448",
+      "section": "papers",
+      "subtype": "",
+      "description": "A historical time-series experiment using exponential smoothing to model early outbreak data.",
+      "topics": [
+        "machine-learning"
+      ],
+      "sourceFile": null,
+      "updated": null,
+      "thumbnail": "images/topics/machine-learning.svg"
+    },
+    {
+      "id": "papers-29",
+      "title": "AI Use Cases for a Smart City built on Oracle Cloud Infrastructure",
+      "url": "https://medium.com/@corradodebari/ai-use-cases-for-a-smart-city-98aba57eb2c9",
+      "section": "papers",
+      "subtype": "",
+      "description": "Explore smart-city applications of AI using Oracle Cloud Infrastructure.",
+      "topics": [
+        "cloud-native",
+        "machine-learning"
+      ],
+      "sourceFile": null,
+      "updated": null,
+      "thumbnail": "images/topics/cloud-native.svg"
+    },
+    {
+      "id": "papers-30",
+      "title": "Release Machine Learning Models as a Service on Autonomous Database",
+      "url": "https://medium.com/@corradodebari/release-machine-learning-models-as-a-service-on-oracle-autonomous-db-aa5fa7e189b0",
+      "section": "papers",
+      "subtype": "",
+      "description": "Expose machine learning models as services using Oracle Autonomous Database.",
+      "topics": [
+        "oracle-ai-database",
+        "machine-learning"
+      ],
+      "sourceFile": null,
+      "updated": null,
+      "thumbnail": "images/topics/oracle-ai-database.svg"
+    },
+    {
+      "id": "papers-31",
+      "title": "Machine Learning on Autonomous Database: A Practical Example",
+      "url": "https://medium.com/@corradodebari/machine-learning-on-oracle-autonomous-db-a-practical-example-32757ec0c1a1",
+      "section": "papers",
+      "subtype": "",
+      "description": "A practical example of working with machine learning in Oracle Autonomous Database.",
+      "topics": [
+        "oracle-ai-database",
+        "machine-learning"
+      ],
+      "sourceFile": null,
+      "updated": null,
+      "thumbnail": "images/topics/oracle-ai-database.svg"
+    },
+    {
+      "id": "platforms-01",
+      "title": "Oracle AI Optimizer and Toolkit",
+      "url": "https://github.com/oracle/ai-optimizer",
+      "section": "platforms",
+      "subtype": "",
+      "description": "A low-code toolkit for building, experimenting with and exporting AI applications.",
+      "topics": [
+        "agents",
+        "rag",
+        "vectors"
+      ],
+      "sourceFile": null,
+      "updated": null,
+      "thumbnail": null
+    },
+    {
+      "id": "platforms-02",
+      "title": "Spring AI for RAG on Oracle 23ai",
+      "url": "https://github.com/oracle-devrel/springai-rag-db23ai/",
+      "section": "platforms",
+      "subtype": "",
+      "description": "Build retrieval-augmented applications with Spring AI and Oracle Database.",
+      "topics": [
+        "rag",
+        "spring-ai"
+      ],
+      "sourceFile": null,
+      "updated": null,
+      "thumbnail": null
+    },
+    {
+      "id": "platforms-03",
+      "title": "Vector 3D explorer",
+      "url": "https://github.com/corradodebari/vector_3D_explorer",
+      "section": "platforms",
+      "subtype": "",
+      "description": "Explore vector representations and similarity in an interactive three-dimensional space.",
+      "topics": [
+        "vectors"
+      ],
+      "sourceFile": null,
+      "updated": null,
+      "thumbnail": null
+    },
+    {
+      "id": "training-01",
+      "title": "Design, Develop, and Deploy Multi-Agent Systems with CrewAI",
+      "url": "https://www.coursera.org/account/accomplishments/verify/55KZ617Q230T",
+      "section": "training",
+      "subtype": "",
+      "description": "Training and certification · coursera.org",
+      "topics": [
+        "agents"
+      ],
+      "sourceFile": null,
+      "updated": null,
+      "thumbnail": null
+    },
+    {
+      "id": "training-02",
+      "title": "Building Autonomous AI Agents with LangGraph",
+      "url": "https://www.coursera.org/account/accomplishments/verify/6I3JOG0RAB3E",
+      "section": "training",
+      "subtype": "",
+      "description": "Training and certification · coursera.org",
+      "topics": [
+        "agents"
+      ],
+      "sourceFile": null,
+      "updated": null,
+      "thumbnail": null
+    },
+    {
+      "id": "training-03",
+      "title": "Udacity: Agentic AI Nanodegree",
+      "url": "https://www.udacity.com/certificate/e/365dc81c-743a-11f0-bf5e-57ac80193633",
+      "section": "training",
+      "subtype": "",
+      "description": "Training and certification · Udacity",
+      "topics": [
+        "agents"
+      ],
+      "sourceFile": null,
+      "updated": null,
+      "thumbnail": null
+    },
+    {
+      "id": "training-04",
+      "title": "Oracle AI Vector Search Certified Professional",
+      "url": "https://catalog-education.oracle.com/ords/certview/sharebadge?id=3E5D4C25D90BA04C7219BB74FE5C951B480F26B5E192C18147EB8E854D7759E9",
+      "section": "training",
+      "subtype": "",
+      "description": "Training and certification · catalog-education.oracle.com",
+      "topics": [
+        "oracle-ai-database",
+        "vectors"
+      ],
+      "sourceFile": null,
+      "updated": null,
+      "thumbnail": null
+    },
+    {
+      "id": "training-05",
+      "title": "Oracle Cloud Infrastructure 2024 Generative AI Certified Professional",
+      "url": "https://catalog-education.oracle.com/ords/certview/sharebadge?id=D33966408D750CB3B53F0F98AB2617B85FB486C48036B847547F6AF2E6B4E0BE",
+      "section": "training",
+      "subtype": "",
+      "description": "Training and certification · catalog-education.oracle.com",
+      "topics": [
+        "cloud-native"
+      ],
+      "sourceFile": null,
+      "updated": null,
+      "thumbnail": null
+    },
+    {
+      "id": "training-06",
+      "title": "Udacity: Deep Reinforcement Learning Nanodegree",
+      "url": "https://www.udacity.com/certificate/Q4P2RR",
+      "section": "training",
+      "subtype": "",
+      "description": "Training and certification · Udacity",
+      "topics": [
+        "machine-learning"
+      ],
+      "sourceFile": null,
+      "updated": null,
+      "thumbnail": null
+    },
+    {
+      "id": "training-07",
+      "title": "Google Cloud Platform Big Data and Machine Learning Fundamentals",
+      "url": "https://www.coursera.org/account/accomplishments/verify/LA6XXCJ8KZXR",
+      "section": "training",
+      "subtype": "",
+      "description": "Training and certification · coursera.org",
+      "topics": [
+        "cloud-native",
+        "machine-learning"
+      ],
+      "sourceFile": null,
+      "updated": null,
+      "thumbnail": null
+    },
+    {
+      "id": "training-08",
+      "title": "Udacity: Deep Learning Nanodegree Foundation",
+      "url": "https://www.udacity.com/certificate/GPUCT9LU",
+      "section": "training",
+      "subtype": "",
+      "description": "Training and certification · Udacity",
+      "topics": [
+        "machine-learning"
+      ],
+      "sourceFile": null,
+      "updated": null,
+      "thumbnail": null
+    },
+    {
+      "id": "training-09",
+      "title": "Coursera: Mining Massive Datasets - Stanford University",
+      "url": "https://github.com/corradodebari/certification/raw/master/CourseraMmds2015.pdf",
+      "section": "training",
+      "subtype": "",
+      "description": "Training and certification · Coursera",
+      "topics": [
+        "machine-learning"
+      ],
+      "sourceFile": null,
+      "updated": null,
+      "thumbnail": null
+    },
+    {
+      "id": "channels-01",
+      "title": "Oracle AI Blogs",
+      "url": "https://blogs.oracle.com/authors/corrado-de-bari",
+      "section": "channels",
+      "subtype": "",
+      "description": "Articles and technical perspectives on the Oracle blog.",
+      "topics": [],
+      "sourceFile": null,
+      "updated": null,
+      "thumbnail": null
+    },
+    {
+      "id": "channels-02",
+      "title": "Medium",
+      "url": "https://medium.com/@corradodebari",
+      "section": "channels",
+      "subtype": "",
+      "description": "Tutorials, experiments and longer reads on AI and data.",
+      "topics": [],
+      "sourceFile": null,
+      "updated": null,
+      "thumbnail": null
+    },
+    {
+      "id": "channels-03",
+      "title": "LinkedIn Documents",
+      "url": "https://www.linkedin.com/in/corradodebari/details/featured/",
+      "section": "channels",
+      "subtype": "",
+      "description": "Featured documents, presentations and professional updates.",
+      "topics": [],
+      "sourceFile": null,
+      "updated": null,
+      "thumbnail": null
+    },
+    {
+      "id": "initiatives-01",
+      "title": "Java meets Generative AI: Build a knowledge management system with Spring AI",
+      "url": "https://www.linkedin.com/posts/corradodebari_springai-springboot-generativeai-activity-7198968604795555840-aXrg?utm_source=share&utm_medium=member_desktop",
+      "section": "initiatives",
+      "subtype": "Webinar",
+      "description": "Webinar · Explore the original event, session or contribution.",
+      "topics": [
+        "rag",
+        "spring-ai"
+      ],
+      "sourceFile": null,
+      "updated": null,
+      "thumbnail": null
+    },
+    {
+      "id": "initiatives-02",
+      "title": "AI Book Contribution",
+      "url": "https://www.linkedin.com/posts/corradodebari_intelligenza-artificiale-e-sicurezza-opportunità-activity-6792364491947429888-GMQZ?utm_source=share&utm_medium=member_desktop",
+      "section": "initiatives",
+      "subtype": "Book",
+      "description": "Book · Explore the original event, session or contribution.",
+      "topics": [
+        "machine-learning"
+      ],
+      "sourceFile": null,
+      "updated": null,
+      "thumbnail": null
+    },
+    {
+      "id": "initiatives-03",
+      "title": "ML Webinar",
+      "url": "https://www.linkedin.com/posts/corradodebari_oracle-reference-architecture-live-webinar-activity-6790898812652134400-Oa_l?utm_source=share&utm_medium=member_desktop",
+      "section": "initiatives",
+      "subtype": "Webinar",
+      "description": "Webinar · Explore the original event, session or contribution.",
+      "topics": [
+        "machine-learning"
+      ],
+      "sourceFile": null,
+      "updated": null,
+      "thumbnail": null
+    },
+    {
+      "id": "initiatives-04",
+      "title": "Bocconi University Talk",
+      "url": "https://www.linkedin.com/posts/corradodebari_machinelearning-deeplearning-oracle-activity-6732714885462945792-98yL?utm_source=share&utm_medium=member_desktop",
+      "section": "initiatives",
+      "subtype": "Talk",
+      "description": "Talk · Explore the original event, session or contribution.",
+      "topics": [
+        "machine-learning"
+      ],
+      "sourceFile": null,
+      "updated": null,
+      "thumbnail": null
+    },
+    {
+      "id": "initiatives-05",
+      "title": "Construction Summit, Phoenix",
+      "url": "https://www.linkedin.com/posts/burcinkaplanoglu_oracle-oracle-ai-activity-6608724348582850560-4DpD?utm_source=share&utm_medium=member_desktop",
+      "section": "initiatives",
+      "subtype": "Demo @ event",
+      "description": "Demo @ event · Explore the original event, session or contribution.",
+      "topics": [
+        "machine-learning"
+      ],
+      "sourceFile": null,
+      "updated": null,
+      "thumbnail": null
+    },
+    {
+      "id": "initiatives-06",
+      "title": "AI Workshop Rome/Milan",
+      "url": "https://www.linkedin.com/posts/corradodebari_overview-su-oracle-data-science-activity-6681467675127906304-jD3m?utm_source=share&utm_medium=member_desktop",
+      "section": "initiatives",
+      "subtype": "Workshop",
+      "description": "Workshop · Explore the original event, session or contribution.",
+      "topics": [
+        "machine-learning"
+      ],
+      "sourceFile": null,
+      "updated": null,
+      "thumbnail": null
+    },
+    {
+      "id": "initiatives-07",
+      "title": "Data Science Webinar",
+      "url": "https://www.linkedin.com/posts/corradodebari_oracle-cloud-data-science-webinar-activity-6653593525994696705-4t0_?utm_source=share&utm_medium=member_desktop",
+      "section": "initiatives",
+      "subtype": "Webinar",
+      "description": "Webinar · Explore the original event, session or contribution.",
+      "topics": [
+        "machine-learning"
+      ],
+      "sourceFile": null,
+      "updated": null,
+      "thumbnail": null
+    },
+    {
+      "id": "initiatives-08",
+      "title": "Predictive Maintenance",
+      "url": "https://www.linkedin.com/posts/corradodebari_predictive-maintenance-with-oracle-dbms-20c-activity-6652879898933239808-rG5t?utm_source=share&utm_medium=member_desktop",
+      "section": "initiatives",
+      "subtype": "Webinar",
+      "description": "Webinar · Explore the original event, session or contribution.",
+      "topics": [
+        "machine-learning"
+      ],
+      "sourceFile": null,
+      "updated": null,
+      "thumbnail": null
+    },
+    {
+      "id": "initiatives-09",
+      "title": "#AIRtificialIntelligence with Italy AirForce and Leonardo Finmeccanica",
+      "url": "https://www.linkedin.com/posts/corradodebari_airtificialintelligence-hackathon-oci-activity-6610451656167436288-4gsr?utm_source=share&utm_medium=member_desktop",
+      "section": "initiatives",
+      "subtype": "Hackathon organization",
+      "description": "Hackathon organization · Explore the original event, session or contribution.",
+      "topics": [
+        "machine-learning"
+      ],
+      "sourceFile": null,
+      "updated": null,
+      "thumbnail": null
+    },
+    {
+      "id": "initiatives-10",
+      "title": "Oracle Machine Learning Workshop",
+      "url": "https://www.linkedin.com/posts/corradodebari_13-novembre-2019-930-am-200-pm-activity-6592347097385705472-VGV0?utm_source=share&utm_medium=member_desktop",
+      "section": "initiatives",
+      "subtype": "Workshop",
+      "description": "Workshop · Explore the original event, session or contribution.",
+      "topics": [
+        "machine-learning"
+      ],
+      "sourceFile": null,
+      "updated": null,
+      "thumbnail": null
+    },
+    {
+      "id": "initiatives-11",
+      "title": "Oracle Roadshow Rome/Milan",
+      "url": "https://www.linkedin.com/posts/corradodebari_autonomousdatabase-oci-activity-6587387879947804672-RFcy?utm_source=share&utm_medium=member_desktop",
+      "section": "initiatives",
+      "subtype": "Webinar",
+      "description": "Webinar · Explore the original event, session or contribution.",
+      "topics": [
+        "machine-learning"
+      ],
+      "sourceFile": null,
+      "updated": null,
+      "thumbnail": null
+    },
+    {
+      "id": "initiatives-12",
+      "title": "Machine Learning on Oracle DB (Rome/Milan)",
+      "url": "https://www.linkedin.com/posts/corradodebari_machine-learning-on-oracle-db-activity-6519865184150921216-EieE?utm_source=share&utm_medium=member_desktop",
+      "section": "initiatives",
+      "subtype": "Workshop",
+      "description": "Workshop · Explore the original event, session or contribution.",
+      "topics": [
+        "oracle-ai-database",
+        "machine-learning"
+      ],
+      "sourceFile": null,
+      "updated": null,
+      "thumbnail": null
+    },
+    {
+      "id": "initiatives-13",
+      "title": "Oracle Cloud Technologies Days",
+      "url": "https://www.linkedin.com/posts/corradodebari_blockchain-security-businessanalytics-activity-6516375838915596288-MQ8G?utm_source=share&utm_medium=member_desktop",
+      "section": "initiatives",
+      "subtype": "Event",
+      "description": "Event · Explore the original event, session or contribution.",
+      "topics": [
+        "cloud-native"
+      ],
+      "sourceFile": null,
+      "updated": null,
+      "thumbnail": null
+    },
+    {
+      "id": "initiatives-14",
+      "title": "NeurIPS Montreal Conference",
+      "url": "https://www.linkedin.com/posts/corradodebari_deeplearning-ai-machinelearning-activity-6474982303138349056-uvom?utm_source=share&utm_medium=member_desktop",
+      "section": "initiatives",
+      "subtype": "Conference attendee",
+      "description": "Conference attendee · Explore the original event, session or contribution.",
+      "topics": [
+        "machine-learning"
+      ],
+      "sourceFile": null,
+      "updated": null,
+      "thumbnail": null
+    },
+    {
+      "id": "initiatives-15",
+      "title": "AI e la Computer Vision @Oracle Cloud Day 2018",
+      "url": "https://www.linkedin.com/posts/corradodebari_proximacity-computervision-deeplearning-activity-6472169728323387392-P71-?utm_source=share&utm_medium=member_desktop",
+      "section": "initiatives",
+      "subtype": "Workshop",
+      "description": "Workshop · Explore the original event, session or contribution.",
+      "topics": [
+        "cloud-native",
+        "machine-learning"
+      ],
+      "sourceFile": null,
+      "updated": null,
+      "thumbnail": null
+    },
+    {
+      "id": "initiatives-16",
+      "title": "Dubai Oracle AI Lab for #GITEX2018",
+      "url": "https://www.linkedin.com/posts/corradodebari_gitex2018-artificialintelligence-deeplearning-activity-6453160224449654784-0qRT?utm_source=share&utm_medium=member_desktop",
+      "section": "initiatives",
+      "subtype": "Event",
+      "description": "Event · Explore the original event, session or contribution.",
+      "topics": [
+        "machine-learning"
+      ],
+      "sourceFile": null,
+      "updated": null,
+      "thumbnail": null
+    },
+    {
+      "id": "initiatives-17",
+      "title": "AI e la Computer Vision (Deep Learning) - BASE",
+      "url": "https://www.linkedin.com/posts/corradodebari_ai-e-la-computer-vision-deep-learning-activity-6447369649947439104-b1Hj?utm_source=share&utm_medium=member_desktop",
+      "section": "initiatives",
+      "subtype": "Workshop",
+      "description": "Workshop · Explore the original event, session or contribution.",
+      "topics": [
+        "machine-learning"
+      ],
+      "sourceFile": null,
+      "updated": null,
+      "thumbnail": null
+    },
+    {
+      "id": "initiatives-18",
+      "title": "AI & Computer Vision @ University \"La Sapienza\" - Rome",
+      "url": "https://www.linkedin.com/posts/corradodebari_oggi-con-il-collega-alessandro-moro-seminario-activity-6402884026692091904-uxTt?utm_source=share&utm_medium=member_desktop",
+      "section": "initiatives",
+      "subtype": "Workshop",
+      "description": "Workshop · Explore the original event, session or contribution.",
+      "topics": [
+        "mcp",
+        "machine-learning"
+      ],
+      "sourceFile": null,
+      "updated": null,
+      "thumbnail": null
+    }
+  ]
+}

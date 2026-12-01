@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-Corrado De Bari's personal GitHub Pages site (https://corradodebari.github.io/). It is a static site: no build step, no package manager, no tests and no linter. Pushing to `main` publishes it, so check before pushing.
+Corrado De Bari's personal GitHub Pages site (https://corradodebari.github.io/). It is a static site with generated navigation pages and no package manager or npm dependencies. Run `node scripts/build-site.mjs` after editing the content catalog or templates. Generated HTML is committed; hosting requires no runtime build. Pushing to `main` publishes it, so check before pushing. See `doc/site-maintenance.md` for the rebuild workflow, dates, Analytics, and browser checks.
 
 Preview locally with:
 
@@ -14,8 +14,8 @@ python3 -m http.server 8000   # then open http://localhost:8000/index.html
 
 ## Page architecture
 
-- `index.html` is the hand-written home page. It has a header, an "About Me" section, and link lists (Papers, Contributions, Training, Events). New articles are added to the **Papers** list as absolute `https://corradodebari.github.io/<page>.html` links. Watch out for doubled prefixes like `https://corradodebari.github.io/https://...`.
-- Every other `*.html` is an **article shell** built from the same template. The `<head>` holds the SEO block: gtag `G-FKZH5GRJXL`, description/keywords, canonical, Open Graph/Twitter tags and a JSON-LD `TechArticle`. It also holds a page-local `<style>` block. The body is a single `#content` element (`<div>` or `<article>`). At runtime, marked.js (from the jsdelivr CDN) fetches a Markdown file into `#content`, and `addCopyButtons()` adds a Copy button to every `<pre>`.
+- `index.html` is the generated Feed page with the title **Posts**. `topics.html`, `papers.html`, `platforms.html`, `training.html`, `channels.html`, `initiatives.html`, and `about.html` are generated too. Edit `data/content.json`, `templates/`, and `assets/site.css` / `assets/site.js`, then rebuild; do not hand-edit generated pages. Only Papers receive thumbnails. About me retains the profile photo and full biography. Dates come from the local source file's modification time, cached with a source fingerprint to survive fresh checkouts.
+- The remaining `*.html` files are **article shells** built from the same template. The `<head>` holds the SEO block: gtag `G-FKZH5GRJXL`, description/keywords, canonical, Open Graph/Twitter tags and a JSON-LD `TechArticle`. It also holds a page-local `<style>` block. The body is a single `#content` element (`<div>` or `<article>`). At runtime, marked.js (from the jsdelivr CDN) fetches a Markdown file into `#content`, and `addCopyButtons()` adds a Copy button to every `<pre>`.
 - **Markdown comes from GitHub, not from local files.** Each shell's `mdUrl` points at `raw.githubusercontent.com/.../main/<file>.md`. Edits to a local `.md` don't show, even in a local preview, until they are pushed. The shell name often differs from the Markdown name (e.g. `spring_ai_paper.html` → `AI_SpringAI_RAG_Paper_final.md`, `selectai.html` → `selectai_local_db.md`, `graphtutorial1.html` → `GraphTutorial1.md`). Three shells (`basic_agent.html`, `basic_agent_nl2sql.html`, `automated_nl2sql_testing.html`) load Markdown from a different repo, `corradodebari/wayflow_samples`.
 - Some shells contain static fallback/SEO text inside `#content` (e.g. `microtx-workflows-skill.html`). It is replaced once the Markdown loads.
 - Images live under `images/` and are referenced from the Markdown by relative path.
@@ -38,4 +38,4 @@ python3 -m http.server 8000   # then open http://localhost:8000/index.html
 
 1. Copy an existing shell (e.g. `vllm.html`). Update `<title>`, the meta/OG/Twitter/JSON-LD fields, the canonical URL and `mdUrl`. Keep the `theme.css`/`theme.js` includes.
 2. Add the `.md` file (and images under `images/`).
-3. Link it at the top of the Papers list in `index.html`. Also add it to `sitemap.xml`, and to `llms.txt` if relevant. `llms.txt` is curated, not exhaustive: an entry needs both a page link with a one-line summary under a pages heading and the raw Markdown URL under "Source Markdown". `robots.txt` already allows all crawlers, AI ones included.
+3. Add a Papers entry in `data/content.json`, including topics, description, the local source filename and a thumbnail. Run `node scripts/build-site.mjs`. Also add the article to `sitemap.xml`, and to `llms.txt` if relevant. `llms.txt` is curated, not exhaustive: an entry needs both a page link with a one-line summary under a pages heading and the raw Markdown URL under "Source Markdown". `robots.txt` already allows all crawlers, AI ones included.
