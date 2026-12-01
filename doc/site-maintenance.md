@@ -4,7 +4,7 @@ The site remains a static GitHub Pages site. Generated HTML is committed and can
 
 ## Content and navigation
 
-- `data/content.json` is the canonical catalog: 61 entries across Papers, Projects, Training and Initiatives, with 15 topics.
+- `data/content.json` is the canonical catalog: 62 entries across Papers, Projects, Training and Initiatives, with 15 topics.
 - `scripts/build-site.mjs` generates `index.html`, `topics.html`, `papers.html`, `projects.html`, `training.html`, `initiatives.html`, and `about.html`.
 - The homepage is Feed, with the heading **Posts**. It contains only the 31 Papers; other content is available in its dedicated section. Channels has been removed. Topic counts refer to Papers.
 - `templates/about.html` retains the full biography. `templates/social.html` retains social links. `templates/seo.html` retains the original SEO and structured data, with per-page titles, descriptions, and canonical URLs applied at build time.

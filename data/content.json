@@ -776,6 +776,22 @@
       "thumbnail": null
     },
     {
+      "id": "projects-04",
+      "title": "KG Extraction Multi-Agent",
+      "url": "https://github.com/corradodebari/kg_extraction_multi_agent",
+      "section": "projects",
+      "subtype": "",
+      "description": "Build persistent knowledge graphs from documents with parallel extractor agents, consensus validation and ontology memory in Oracle AI Database 26ai.",
+      "topics": [
+        "graphs",
+        "agents",
+        "oracle-ai-database"
+      ],
+      "sourceFile": null,
+      "updated": null,
+      "thumbnail": null
+    },
+    {
       "id": "training-01",
       "title": "Design, Develop, and Deploy Multi-Agent Systems with CrewAI",
       "url": "https://www.coursera.org/account/accomplishments/verify/55KZ617Q230T",
