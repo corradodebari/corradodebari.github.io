@@ -12,6 +12,8 @@ The site remains a static GitHub Pages site. Generated HTML is committed and can
 - Existing article URLs and their HTML/Markdown rendering remain valid.
 - The homepage header and About me share four social links with descriptive tooltips on hover and focus. Edit their labels and messages in `templates/social.html`.
 - The header portrait uses the original `io.jpg`, enlarged and cropped around the face with CSS. The original photograph is preserved.
+- All 17 local Markdown article shells share the homepage header, including the portrait, four social links and tooltips. A highlighted **Home** link precedes **About me** on paper pages. Medium and GitHub destinations retain their own platform interface.
+- The `header()` renderer in `scripts/build-site.mjs` is shared by navigation pages and article shells. The build discovers root HTML files with a `const mdUrl` declaration and updates marked header/assets blocks in place. Article typography remains outside the `.site` scope, with the original 800px reading width. Do not edit the generated header blocks manually.
 
 ## Add or edit a post
 
@@ -76,6 +78,8 @@ New interaction events:
 | `change_theme` | Selected theme |
 
 Filter changes use the History API and custom events; the app does not manually send additional page views for them. If history-based page views are enabled in the property's Enhanced Measurement settings, Google may also record those URL changes. That account setting has not been changed. Search text itself is not included in the custom event payload; a shareable search remains in the URL and may be included in Google's normal page location or site-search measurements.
+
+Paper pages also load `assets/site.js` to track header navigation and theme changes with `page_section: paper`. Each article retains its original Google tag configuration.
 
 Custom event parameters can be registered as custom dimensions in GA4 for reporting. Live receipt should be confirmed after deployment in Realtime or DebugView. The source follows Google's [event setup documentation](https://developers.google.com/analytics/devguides/collection/ga4/events).
 

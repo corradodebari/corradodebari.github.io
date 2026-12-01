@@ -297,9 +297,9 @@
         "evaluation"
       ],
       "sourceFile": "automated_nl2sql_testing.html",
-      "updated": "2026-11-27T16:21:37.658Z",
+      "updated": "2026-12-01T11:32:38.364Z",
       "thumbnail": "images/papers/papers-10-ef83c059b9c0.png",
-      "sourceHash": "045555411dec99bc571e95a4ec9127dd184c8039bf12f38ce7331e2e338aac7e",
+      "sourceHash": "ea5cba90650cb9622ec727daceefa809b0b41481ccca3d434c16e5ebe297a0c2",
       "thumbnailSource": {
         "document": "https://raw.githubusercontent.com/corradodebari/wayflow_samples/main/eval.md",
         "image": "https://raw.githubusercontent.com/corradodebari/wayflow_samples/main/images/coverTesting.png"
@@ -319,9 +319,9 @@
         "nl2sql"
       ],
       "sourceFile": "basic_agent_nl2sql.html",
-      "updated": "2026-11-27T16:21:37.660Z",
+      "updated": "2026-12-01T11:32:38.366Z",
       "thumbnail": "images/papers/papers-11-084a46995bc1.png",
-      "sourceHash": "4b87682aadc77fd87c04c79bbb9bb335d02756cb8327119c2e0962f508e81a24",
+      "sourceHash": "1894eba6ff67479ce8f797f1beb2d43d741d1c05cfcaa9f91c09543def985aa8",
       "thumbnailSource": {
         "document": "https://raw.githubusercontent.com/corradodebari/wayflow_samples/main/basic_sqlcl_mcp_agent.md",
         "image": "https://raw.githubusercontent.com/corradodebari/wayflow_samples/main/images/cover2.png"
@@ -341,9 +341,9 @@
         "rag"
       ],
       "sourceFile": "basic_agent.html",
-      "updated": "2026-11-27T16:21:37.659Z",
+      "updated": "2026-12-01T11:32:38.365Z",
       "thumbnail": "images/papers/papers-12-090ee1cdc32f.png",
-      "sourceHash": "c4e3f761e268deb477f7d4b49fd7770a418d7c17f31743b45600acd41a46f9a4",
+      "sourceHash": "de453c9ef29b6b0bd0610a9e049794b24ac5cebeb26b8dcbd509108c99a70f66",
       "thumbnailSource": {
         "document": "https://raw.githubusercontent.com/corradodebari/wayflow_samples/main/basic_agent.md",
         "image": "https://raw.githubusercontent.com/corradodebari/wayflow_samples/main/images/cover.png"

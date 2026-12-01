@@ -47,6 +47,14 @@ html[data-theme="dark"] .site a:hover { color: var(--accent); }
 .brand small { display: block; color: var(--muted); font-size: 11px; margin-top: 3px; letter-spacing: .15px; }
 .header-links { display: flex; align-items: center; gap: 26px; font-size: 13px; font-weight: 550; }
 .site .header-links a[aria-current] { color: var(--accent); }
+.site .header-home, html[data-theme="dark"] .site .header-home { display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px; border: 1px solid var(--accent); border-radius: 6px; background: var(--accent-soft); color: var(--accent); font-weight: 700; white-space: nowrap; }
+.site .header-home:hover, html[data-theme="dark"] .site .header-home:hover { background: var(--accent); color: var(--surface); }
+/* Article typography stays outside .site; only the shared header uses its styles. */
+body.paper-page { max-width: none; margin: 0; padding: 0; }
+body.paper-page > #content { max-width: 800px; margin: 40px auto; padding: 0 20px; }
+body.paper-page > #content img { max-width: 100%; height: auto; }
+.site[data-page="paper"] .header-inner { flex-wrap: wrap; }
+.paper-page > .theme-toggle { position: absolute; top: 40px; right: max(20px, calc((100vw - 1200px) / 2)); width: 36px; height: 36px; box-shadow: none; }
 .site .theme-toggle { position: absolute; top: 40px; right: max(20px, calc((100vw - 1200px) / 2)); width: 36px; height: 36px; background: var(--surface-soft); border: 1px solid var(--line); color: var(--ink); box-shadow: none; z-index: 3; }
 .site .theme-toggle svg { width: 17px; height: 17px; }
 .site-layout { max-width: 1240px; padding: 0 36px; margin: auto; display: grid; grid-template-columns: 215px minmax(0, 1fr); gap: 56px; min-height: calc(100vh - 190px); }
@@ -153,6 +161,12 @@ html[data-theme="dark"] .site a:hover { color: var(--accent); }
   .brand small { font-size: 9px; max-width: 200px; }
   .header-links { gap: 16px; font-size: 11px; }
   .site[data-page="feed"] .header-links { width: 100%; justify-content: space-between; }
+  .site[data-page="paper"] .header-inner { padding-right: 20px; }
+  .site[data-page="paper"] .brand { max-width: calc(100% - 42px); }
+  .site[data-page="paper"] .header-links { width: 100%; flex-wrap: wrap; gap: 12px; }
+  .site[data-page="paper"] .header-social { margin-left: auto; }
+  .paper-page > .theme-toggle { top: 26px; right: 16px; width: 32px; height: 32px; }
+  body.paper-page > #content { margin-top: 28px; }
   .header-links .header-github { display: none; }
   .header-social .social { gap: 6px; }
   .header-social .icon-btn { width: 32px; height: 32px; }

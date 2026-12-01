@@ -13,6 +13,7 @@ const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;',
 const topicById = Object.fromEntries(data.topics.map(topic => [topic.id, topic]));
 const sectionById = Object.fromEntries(data.sections.map(section => [section.id, section]));
 const ids = new Set();
+const articleCount = updateArticleHeaders();
 
 // Persist the local file date with its fingerprint. A fresh Git checkout must
 // not silently replace a content date with the checkout timestamp.
@@ -94,12 +95,16 @@ function seo(title,description,file) {
 function socialLinks(location) {
   return read('templates/social.html').replaceAll('__SOCIAL_ID__', location);
 }
+function header(id) {
+  const paper = id === 'paper';
+  return '<header class="'+(paper?'site ':'')+'site-header"'+(paper?' data-page="paper"':'')+'><div class="header-inner"><a class="brand" href="index.html" aria-label="Corrado De Bari — home"><span class="brand-portrait"><img class="brand-mark" src="io.jpg" alt="" width="76" height="76"></span><span><strong>Corrado De Bari</strong><small>Developer Evangelist · Generative AI</small></span></a><div class="header-links">'+(paper?'<a class="header-home" href="index.html"><span aria-hidden="true">←</span> Home</a>':'')+'<a href="about.html"'+(id==='about'?' aria-current="page"':'')+'>About me</a>'+((id==='feed'||paper)?'<div class="header-social">'+socialLinks('header')+'</div>':'<a class="header-github" href="https://github.com/corradodebari" target="_blank" rel="noopener noreferrer">GitHub ↗</a>')+'</div></div></header>';
+}
 function page(id,title,description,content,file) {
   const total=data.posts.filter(p=>p.section==='papers').length;
   const html='<!doctype html>\n<html lang="en"><head>\n'+
     '<!-- Google Analytics: existing property retained on every page. -->\n<script async src="https://www.googletagmanager.com/gtag/js?id=G-FKZH5GRJXL"></script>\n<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-FKZH5GRJXL");</script>\n'+seo(title,description,file)+
     '<link rel="stylesheet" href="theme.css"><script src="theme.js"></script><link rel="stylesheet" href="assets/site.css"><script src="assets/site.js" defer></script></head>\n'+
-    '<body class="site" data-page="'+id+'"><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><div class="header-inner"><a class="brand" href="index.html" aria-label="Corrado De Bari — home"><span class="brand-portrait"><img class="brand-mark" src="io.jpg" alt="" width="76" height="76"></span><span><strong>Corrado De Bari</strong><small>Developer Evangelist · Generative AI</small></span></a><div class="header-links"><a href="about.html"'+(id==='about'?' aria-current="page"':'')+'>About me</a>'+(id==='feed'?'<div class="header-social">'+socialLinks('header')+'</div>':'<a class="header-github" href="https://github.com/corradodebari" target="_blank" rel="noopener noreferrer">GitHub ↗</a>')+'</div></div></header>'+
+    '<body class="site" data-page="'+id+'"><a class="skip-link" href="#main">Skip to content</a>'+header(id)+
     '<div class="site-layout">'+navigation(id)+'<main id="main" tabindex="-1"><div class="page-heading"><div class="eyebrow">AI, DATA & ENGINEERING</div><div class="heading-line"><h1>'+esc(title)+'</h1>'+(id==='feed'?'<span class="heading-count">'+total+' posts</span>':'')+'</div><p class="page-description">'+esc(description)+'</p></div>'+content+'</main></div><footer class="site-footer"><span>© 2026 Corrado De Bari</span><span>Build. Learn. Share.</span><a href="about.html">About me ↗</a></footer></body></html>\n';
   write(file, html);
 }
@@ -115,4 +120,32 @@ for(const file of ['topics.html','about.html',...data.sections.map(s=>s.id+'.htm
 }
 sitemap=sitemap.replace(/(<loc>https:\/\/corradodebari.github.io\/<\/loc>\s*<lastmod>)[^<]+/,'$1'+'2026-12-01');
 write('sitemap.xml',sitemap);
-console.log('Generated 7 pages; preserved '+data.posts.length+' content links, '+data.topics.length+' topics and Google Analytics G-FKZH5GRJXL.');
+console.log('Updated '+articleCount+' paper headers. Generated 7 pages; preserved '+data.posts.length+' content links, '+data.topics.length+' topics and Google Analytics G-FKZH5GRJXL.');
+
+// Add the shared header to every local Markdown article, including older links.
+// Generated blocks are replaced in place; article content and scripts stay intact.
+function updateArticleHeaders() {
+  let count = 0;
+  for (const file of fs.readdirSync(root).filter(file => file.endsWith('.html'))) {
+    const original = read(file);
+    if (!/const\s+mdUrl\s*=/.test(original)) continue;
+    count++;
+    const assets = '<!-- Shared paper assets: start -->\n<link rel="stylesheet" href="assets/site.css">\n<script src="assets/site.js" defer></script>\n<!-- Shared paper assets: end -->';
+    const banner = '<!-- Shared paper header: start -->\n'+header('paper')+'\n<!-- Shared paper header: end -->';
+    let html = original;
+    html = html.includes('<!-- Shared paper assets: start -->')
+      ? html.replace(/<!-- Shared paper assets: start -->[\s\S]*?<!-- Shared paper assets: end -->/, assets)
+      : html.replace('</head>', assets+'\n</head>');
+    html = html.replace(/<body([^>]*)>/, (tag, attributes) => {
+      if (!/\bclass=/.test(attributes)) attributes += ' class="paper-page"';
+      else attributes = attributes.replace(/class="([^"]*)"/, (_, value) => 'class="'+[...new Set([...value.split(/\s+/), 'paper-page'])].join(' ')+'"');
+      if (!/\bdata-page=/.test(attributes)) attributes += ' data-page="paper"';
+      return '<body'+attributes+'>';
+    });
+    html = html.includes('<!-- Shared paper header: start -->')
+      ? html.replace(/<!-- Shared paper header: start -->[\s\S]*?<!-- Shared paper header: end -->/, banner)
+      : html.replace(/<body[^>]*>/, tag => tag+'\n'+banner);
+    if (html !== original) write(file, html);
+  }
+  return count;
+}
