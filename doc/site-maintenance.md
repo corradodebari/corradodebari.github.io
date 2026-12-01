@@ -18,7 +18,7 @@ The site remains a static GitHub Pages site. Generated HTML is committed and can
 1. Add the article, source Markdown, and images as usual.
 2. Add or edit the corresponding entry in `data/content.json`. Use a stable unique `id`, the original destination `url`, `section`, a short `description`, and topic IDs from the catalog.
 3. Set `sourceFile` to the local Markdown actually loaded by the article. If the Markdown is hosted in another repository and there is no local copy, use the local HTML file. For an external destination with no local source file, leave `sourceFile` and `updated` as `null`.
-4. Set `thumbnail` only when `section` is `papers`. Reuse a relevant cover or a local topic illustration. Other sections use text rows.
+4. Only Papers receive thumbnails. Use the **first content image in the paper**, skipping technical badges, author avatars, and site logos. Local Markdown images are selected automatically during the build. Do not substitute generic topic illustrations. See the remote-image workflow below.
 5. Run:
 
 ```sh
@@ -32,6 +32,21 @@ node scripts/build-site.mjs
 The displayed **Updated** date is the source file's modification time, displayed in Europe/Rome. Each entry stores the timestamp and SHA-256 of that source. The date is refreshed when the file contents change. This preserves the captured file date across fresh clones, where filesystem modification times would otherwise reflect checkout time. Build from the working copy where the article was edited, then commit the updated catalog and generated pages together.
 
 External items without a dedicated local file have no date and sort after dated content for either chronological order. Undated items retain their catalog order. The A–Z sort includes all items.
+
+### Paper thumbnails
+
+`scripts/paper-images.mjs` reads Markdown and HTML image references in document order, skipping badges, comments, and fenced code examples. The build selects the first content image from each local Markdown source. A source without an image produces no thumbnail.
+
+For externally hosted papers, inspect the actual article body or README and record `thumbnailSource.document` and `thumbnailSource.image` in the catalog. For Medium, use the first image in the article's RSS content or its first figure, including lazy-loaded picture sources; do not use profile photos or a later image from a text-only reader. `retrievedVia`, where present, records the public feed or HTML reader used to inspect the article.
+
+Download the recorded external images, then rebuild:
+
+```sh
+node scripts/cache-paper-images.mjs
+node scripts/build-site.mjs
+```
+
+External images are cached without editing under `images/papers/`, with a content hash in the filename. The live site serves these files locally and does not depend on Medium, GitHub, or a reader service to load thumbnails. Refresh the recorded first-image URL if the external article changes. Caching thumbnails does not alter article dates. Commit the catalog, cached images, and regenerated pages together.
 
 ### Topics and filters
 

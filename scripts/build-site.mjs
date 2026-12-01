@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
+import { firstPaperImage } from './paper-images.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
@@ -20,9 +21,21 @@ for (const post of data.posts) {
   ids.add(post.id);
   if (!sectionById[post.section]) throw new Error('Unknown section: ' + post.section);
   if (!post.topics.every(topic => topicById[topic])) throw new Error('Unknown topic in ' + post.id);
+  if (post.section === 'papers' && post.sourceFile?.endsWith('.md')) {
+    const image = firstPaperImage(read(post.sourceFile));
+    if (image && !/^https?:\/\//i.test(image)) {
+      post.thumbnail = path.posix.normalize(path.posix.join(path.posix.dirname(post.sourceFile), image));
+      post.thumbnailSource = { document: post.sourceFile, image };
+    } else if (!image) {
+      post.thumbnail = null;
+      post.thumbnailSource = { document: post.sourceFile, image: null };
+    } else if (post.thumbnailSource?.image !== image) {
+      throw new Error('Refresh remote thumbnail for ' + post.id);
+    }
+  }
   if (post.thumbnail && post.section !== 'papers') throw new Error('Only Papers may have thumbnails');
   if (post.thumbnail && !fs.existsSync(path.join(root, post.thumbnail))) {
-    if (!post.thumbnail.startsWith('images/topics/')) throw new Error('Missing thumbnail: ' + post.thumbnail);
+    throw new Error('Missing thumbnail: ' + post.thumbnail);
   }
   if (post.sourceFile) {
     const source = path.join(root, post.sourceFile);
@@ -32,17 +45,6 @@ for (const post of data.posts) {
   }
 }
 write('data/content.json', JSON.stringify(data, null, 2) + '\n');
-
-// Small, local editorial illustrations for papers without an existing cover.
-const colors = ['#b95d43', '#497d77', '#6b6b9b', '#a0793c'];
-data.topics.forEach((topic, index) => {
-  const color = colors[index % colors.length];
-  const nodes = [[74,74],[174,52],[254,112],[146,150],[75,204],[249,208]];
-  const lines = [[0,1],[0,3],[1,2],[1,3],[2,5],[3,4],[3,5]];
-  const drawing = lines.map(([a,b]) => '<path d="M'+nodes[a].join(' ')+' L'+nodes[b].join(' ')+'"/>').join('');
-  const circles = nodes.map(([x,y],i) => '<circle cx="'+x+'" cy="'+y+'" r="'+(i===3?17:9)+'" fill="'+(i===3?color:'#fffaf3')+'"/>').join('');
-  write('images/topics/'+topic.id+'.svg', '<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300" viewBox="0 0 480 300"><rect width="480" height="300" fill="#f5f0e8"/><path d="M320 0v300M360 0v300M400 0v300M440 0v300M0 260h480" stroke="#e7ded2"/><g stroke="'+color+'" stroke-width="2" fill="none">'+drawing+circles+'</g><text x="26" y="282" font-family="Arial,sans-serif" font-size="12" letter-spacing="2" fill="#75695c">CORRADO DE BARI / PAPERS</text><text x="340" y="80" font-family="Georgia,serif" font-size="45" fill="'+color+'">'+String(index+1).padStart(2,'0')+'</text></svg>');
-});
 
 const dateLabel = iso => new Intl.DateTimeFormat('en-GB', {day:'numeric', month:'short', year:'numeric',timeZone:'Europe/Rome'}).format(new Date(iso));
 function topicLink(id) {

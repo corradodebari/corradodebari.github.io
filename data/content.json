@@ -118,7 +118,11 @@
       "sourceFile": "private-ai.md",
       "updated": "2026-11-27T16:31:01.211Z",
       "thumbnail": "images/db-ai-engine/cover_db_agent.png",
-      "sourceHash": "23d02e7f894a6973dc2cc1a0aa669fccd066b5986b43045b4e712464ba4b8eaf"
+      "sourceHash": "23d02e7f894a6973dc2cc1a0aa669fccd066b5986b43045b4e712464ba4b8eaf",
+      "thumbnailSource": {
+        "document": "private-ai.md",
+        "image": "images/db-ai-engine/cover_db_agent.png"
+      }
     },
     {
       "id": "papers-02",
@@ -135,7 +139,11 @@
       "sourceFile": "microtx-workflows-skill.md",
       "updated": "2026-06-29T15:59:20.348Z",
       "thumbnail": "images/cover-skill-microtx.png",
-      "sourceHash": "13c3d34de1a5382342550169ee093ed6549fd811857b0e2e2a24524a6fb6d9d0"
+      "sourceHash": "13c3d34de1a5382342550169ee093ed6549fd811857b0e2e2a24524a6fb6d9d0",
+      "thumbnailSource": {
+        "document": "microtx-workflows-skill.md",
+        "image": "images/cover-skill-microtx.png"
+      }
     },
     {
       "id": "papers-03",
@@ -150,8 +158,12 @@
       ],
       "sourceFile": "kg-extraction-design-v1.md",
       "updated": "2026-06-10T16:28:00.826Z",
-      "thumbnail": "images/kg-extraction-flow-v1.svg",
-      "sourceHash": "89e69f8b781d646311d2d01ad832a9f70d5b834f06ec6f0ade17eaa5c9afb21c"
+      "thumbnail": "images/highlevel_kg.png",
+      "sourceHash": "89e69f8b781d646311d2d01ad832a9f70d5b834f06ec6f0ade17eaa5c9afb21c",
+      "thumbnailSource": {
+        "document": "kg-extraction-design-v1.md",
+        "image": "images/highlevel_kg.png"
+      }
     },
     {
       "id": "papers-04",
@@ -166,8 +178,12 @@
       ],
       "sourceFile": "llm_chat_human_in_loop_rag_openai.md",
       "updated": "2026-06-29T15:58:36.421Z",
-      "thumbnail": "images/llm_chat_openai_api.png",
-      "sourceHash": "33097d61baa2cf74c119a6c6328b1e4065d8843531858f0351fa47adf715d54a"
+      "thumbnail": "images/CoverMicroTxChatbot.png",
+      "sourceHash": "33097d61baa2cf74c119a6c6328b1e4065d8843531858f0351fa47adf715d54a",
+      "thumbnailSource": {
+        "document": "llm_chat_human_in_loop_rag_openai.md",
+        "image": "images/CoverMicroTxChatbot.png"
+      }
     },
     {
       "id": "papers-05",
@@ -183,7 +199,11 @@
       "sourceFile": "llm_chat_human_in_loop.md",
       "updated": "2026-06-29T15:57:39.316Z",
       "thumbnail": "images/CoverMicroTxChatbot.png",
-      "sourceHash": "c3b8e2b3bd59ee478e31be6622757ec3305cd81b7f37940e4119e004b60803c1"
+      "sourceHash": "c3b8e2b3bd59ee478e31be6622757ec3305cd81b7f37940e4119e004b60803c1",
+      "thumbnailSource": {
+        "document": "llm_chat_human_in_loop.md",
+        "image": "images/CoverMicroTxChatbot.png"
+      }
     },
     {
       "id": "papers-06",
@@ -198,7 +218,11 @@
       "sourceFile": "microtx_workflow_worker.md",
       "updated": "2026-06-29T15:56:55.306Z",
       "thumbnail": "images/microtx-custom-worker.png",
-      "sourceHash": "7a2fd4166291f449176c78d6d0e6ddda33b7a0dbe0c83fc7f342b8b8b52b30c3"
+      "sourceHash": "7a2fd4166291f449176c78d6d0e6ddda33b7a0dbe0c83fc7f342b8b8b52b30c3",
+      "thumbnailSource": {
+        "document": "microtx_workflow_worker.md",
+        "image": "images/microtx-custom-worker.png"
+      }
     },
     {
       "id": "papers-07",
@@ -216,7 +240,11 @@
       "sourceFile": "graphrag-oracle-builder.md",
       "updated": "2026-04-16T09:25:02.345Z",
       "thumbnail": "images/graph/cover-graphrag-skill.png",
-      "sourceHash": "23f032c722e9f8e07eecbd131364ec20cc83d083ef30af2cfad585195f0fc89b"
+      "sourceHash": "23f032c722e9f8e07eecbd131364ec20cc83d083ef30af2cfad585195f0fc89b",
+      "thumbnailSource": {
+        "document": "graphrag-oracle-builder.md",
+        "image": "images/graph/cover-graphrag-skill.png"
+      }
     },
     {
       "id": "papers-08",
@@ -230,8 +258,12 @@
       ],
       "sourceFile": "GraphTutorial1.md",
       "updated": "2026-04-15T15:41:24.517Z",
-      "thumbnail": "images/graph_visual.png",
-      "sourceHash": "8a6c5c7cf8e5c1e42728022de02c8bfd1b5eea9eb38a3653de97ea08027fd656"
+      "thumbnail": "images/graph/person_knows.png",
+      "sourceHash": "8a6c5c7cf8e5c1e42728022de02c8bfd1b5eea9eb38a3653de97ea08027fd656",
+      "thumbnailSource": {
+        "document": "GraphTutorial1.md",
+        "image": "images/graph/person_knows.png"
+      }
     },
     {
       "id": "papers-09",
@@ -246,8 +278,12 @@
       ],
       "sourceFile": "mix_tab_search.md",
       "updated": "2026-02-12T15:05:44.512Z",
-      "thumbnail": "images/topics/vectors.svg",
-      "sourceHash": "93cc60ae76fd831b893d10401b0b21ac3e826584649adc4812b7f2493a786712"
+      "thumbnail": "images/cover2.png",
+      "sourceHash": "93cc60ae76fd831b893d10401b0b21ac3e826584649adc4812b7f2493a786712",
+      "thumbnailSource": {
+        "document": "mix_tab_search.md",
+        "image": "images/cover2.png"
+      }
     },
     {
       "id": "papers-10",
@@ -262,8 +298,12 @@
       ],
       "sourceFile": "automated_nl2sql_testing.html",
       "updated": "2026-11-27T16:21:37.658Z",
-      "thumbnail": "images/topics/nl2sql.svg",
-      "sourceHash": "045555411dec99bc571e95a4ec9127dd184c8039bf12f38ce7331e2e338aac7e"
+      "thumbnail": "images/papers/papers-10-ef83c059b9c0.png",
+      "sourceHash": "045555411dec99bc571e95a4ec9127dd184c8039bf12f38ce7331e2e338aac7e",
+      "thumbnailSource": {
+        "document": "https://raw.githubusercontent.com/corradodebari/wayflow_samples/main/eval.md",
+        "image": "https://raw.githubusercontent.com/corradodebari/wayflow_samples/main/images/coverTesting.png"
+      }
     },
     {
       "id": "papers-11",
@@ -280,8 +320,12 @@
       ],
       "sourceFile": "basic_agent_nl2sql.html",
       "updated": "2026-11-27T16:21:37.660Z",
-      "thumbnail": "images/topics/oracle-ai-database.svg",
-      "sourceHash": "4b87682aadc77fd87c04c79bbb9bb335d02756cb8327119c2e0962f508e81a24"
+      "thumbnail": "images/papers/papers-11-084a46995bc1.png",
+      "sourceHash": "4b87682aadc77fd87c04c79bbb9bb335d02756cb8327119c2e0962f508e81a24",
+      "thumbnailSource": {
+        "document": "https://raw.githubusercontent.com/corradodebari/wayflow_samples/main/basic_sqlcl_mcp_agent.md",
+        "image": "https://raw.githubusercontent.com/corradodebari/wayflow_samples/main/images/cover2.png"
+      }
     },
     {
       "id": "papers-12",
@@ -298,8 +342,12 @@
       ],
       "sourceFile": "basic_agent.html",
       "updated": "2026-11-27T16:21:37.659Z",
-      "thumbnail": "images/basic_agent.png",
-      "sourceHash": "c4e3f761e268deb477f7d4b49fd7770a418d7c17f31743b45600acd41a46f9a4"
+      "thumbnail": "images/papers/papers-12-090ee1cdc32f.png",
+      "sourceHash": "c4e3f761e268deb477f7d4b49fd7770a418d7c17f31743b45600acd41a46f9a4",
+      "thumbnailSource": {
+        "document": "https://raw.githubusercontent.com/corradodebari/wayflow_samples/main/basic_agent.md",
+        "image": "https://raw.githubusercontent.com/corradodebari/wayflow_samples/main/images/cover.png"
+      }
     },
     {
       "id": "papers-13",
@@ -316,7 +364,11 @@
       "sourceFile": "AI_SpringAI_RAG_OBAAS_Paper.md",
       "updated": "2025-10-31T14:31:07.029Z",
       "thumbnail": "images/obaas_cover.jpg",
-      "sourceHash": "5ece06c1cf9f6fe57944b1a7d531741f793465feeb8eeb9fd6b204df5b8af34d"
+      "sourceHash": "5ece06c1cf9f6fe57944b1a7d531741f793465feeb8eeb9fd6b204df5b8af34d",
+      "thumbnailSource": {
+        "document": "AI_SpringAI_RAG_OBAAS_Paper.md",
+        "image": "images/obaas_cover.jpg"
+      }
     },
     {
       "id": "papers-14",
@@ -332,8 +384,12 @@
       ],
       "sourceFile": "AI_SpringAI_RAG_Paper_final.md",
       "updated": "2025-10-31T13:39:34.619Z",
-      "thumbnail": "images/topics/rag.svg",
-      "sourceHash": "afb94156e0f735b838043393a485b4f192434d18d12fa8069f973da14aebcad3"
+      "thumbnail": "images/download.png",
+      "sourceHash": "afb94156e0f735b838043393a485b4f192434d18d12fa8069f973da14aebcad3",
+      "thumbnailSource": {
+        "document": "AI_SpringAI_RAG_Paper_final.md",
+        "image": "images/download.png"
+      }
     },
     {
       "id": "papers-15",
@@ -348,7 +404,11 @@
       "sourceFile": "vllm.md",
       "updated": "2025-10-31T13:39:34.626Z",
       "thumbnail": "images/vllm.png",
-      "sourceHash": "2609a2f8143e0a8f1f2082011d90a5a76e132368714a54972ba412769b338ab7"
+      "sourceHash": "2609a2f8143e0a8f1f2082011d90a5a76e132368714a54972ba412769b338ab7",
+      "thumbnailSource": {
+        "document": "vllm.md",
+        "image": "images/vllm.png"
+      }
     },
     {
       "id": "papers-16",
@@ -363,7 +423,11 @@
       ],
       "sourceFile": null,
       "updated": null,
-      "thumbnail": "images/topics/oracle-ai-database.svg"
+      "thumbnail": "images/papers/papers-16-f640ada245ae.png",
+      "thumbnailSource": {
+        "document": "https://raw.githubusercontent.com/corradodebari/vectorsearch/main/README.md",
+        "image": "https://raw.githubusercontent.com/corradodebari/vectorsearch/main/cover.png"
+      }
     },
     {
       "id": "papers-17",
@@ -379,7 +443,11 @@
       "sourceFile": "selectai_local_db.md",
       "updated": "2026-03-28T12:04:57.740Z",
       "thumbnail": "images/dalleSQL.jpeg",
-      "sourceHash": "8816884047f0b130a521c539de20c7f96d84180a172d7783be1701e19c68c765"
+      "sourceHash": "8816884047f0b130a521c539de20c7f96d84180a172d7783be1701e19c68c765",
+      "thumbnailSource": {
+        "document": "selectai_local_db.md",
+        "image": "images/dalleSQL.jpeg"
+      }
     },
     {
       "id": "papers-18",
@@ -394,7 +462,12 @@
       ],
       "sourceFile": null,
       "updated": null,
-      "thumbnail": "images/topics/oracle-ai-database.svg"
+      "thumbnail": "images/papers/papers-18-39e17e82fc7c.png",
+      "thumbnailSource": {
+        "document": "https://medium.com/@corradodebari/23-episode-2-974cf4339bfe",
+        "image": "https://cdn-images-1.medium.com/max/1024/1*-KBTvPjRZHWUR0wgD9mx1w.png",
+        "retrievedVia": "https://medium.com/feed/@corradodebari"
+      }
     },
     {
       "id": "papers-19",
@@ -409,7 +482,12 @@
       ],
       "sourceFile": null,
       "updated": null,
-      "thumbnail": "images/topics/oracle-ai-database.svg"
+      "thumbnail": "images/papers/papers-19-e69583486d64.png",
+      "thumbnailSource": {
+        "document": "https://medium.com/@corradodebari/lets-streaming-with-genai-in-oracle-db23ai-e0c7df32e9e9",
+        "image": "https://cdn-images-1.medium.com/max/576/1*lrBePv8OHRONfA9TZ-8vCg.png",
+        "retrievedVia": "https://medium.com/feed/@corradodebari"
+      }
     },
     {
       "id": "papers-20",
@@ -424,7 +502,12 @@
       ],
       "sourceFile": null,
       "updated": null,
-      "thumbnail": "images/topics/rag.svg"
+      "thumbnail": "images/papers/papers-20-2029713ca036.jpg",
+      "thumbnailSource": {
+        "document": "https://medium.com/@corradodebari/rag-proof-of-concepts-without-risks-part-3-69d30f2b1a29",
+        "image": "https://cdn-images-1.medium.com/max/1024/0*9wyZw5z9x_nlrtVr",
+        "retrievedVia": "https://medium.com/feed/@corradodebari"
+      }
     },
     {
       "id": "papers-21",
@@ -439,7 +522,12 @@
       ],
       "sourceFile": null,
       "updated": null,
-      "thumbnail": "images/topics/rag.svg"
+      "thumbnail": "images/papers/papers-21-657f39639898.png",
+      "thumbnailSource": {
+        "document": "https://medium.com/@corradodebari/rag-proof-of-concepts-without-risks-part-2-3122e9c38cba",
+        "image": "https://cdn-images-1.medium.com/max/361/0*wp7BiUrnIGdTB_0b.png",
+        "retrievedVia": "https://medium.com/feed/@corradodebari"
+      }
     },
     {
       "id": "papers-22",
@@ -454,7 +542,12 @@
       ],
       "sourceFile": null,
       "updated": null,
-      "thumbnail": "images/topics/rag.svg"
+      "thumbnail": "images/papers/papers-22-14d95382fff3.png",
+      "thumbnailSource": {
+        "document": "https://medium.com/@corradodebari/rag-proof-of-concepts-without-risks-9c2f7b4ddc0c",
+        "image": "https://cdn-images-1.medium.com/max/361/1*8YX5kF5MzEczerw_qdVq-Q.png",
+        "retrievedVia": "https://medium.com/feed/@corradodebari"
+      }
     },
     {
       "id": "papers-23",
@@ -470,7 +563,12 @@
       ],
       "sourceFile": null,
       "updated": null,
-      "thumbnail": "images/topics/oracle-ai-database.svg"
+      "thumbnail": "images/papers/papers-23-f5f546513437.png",
+      "thumbnailSource": {
+        "document": "https://medium.com/@corradodebari/oracle-autonomus-db-select-ai-and-spring-boot-to-talk-with-your-db-62594aaf141a",
+        "image": "https://cdn-images-1.medium.com/max/1024/1*tLNFSzfII4Qmo4iwHsPEvQ.png",
+        "retrievedVia": "https://medium.com/feed/@corradodebari"
+      }
     },
     {
       "id": "papers-24",
@@ -485,7 +583,12 @@
       ],
       "sourceFile": null,
       "updated": null,
-      "thumbnail": "images/topics/oracle-ai-database.svg"
+      "thumbnail": "images/papers/papers-24-6ed37b693a28.png",
+      "thumbnailSource": {
+        "document": "https://medium.com/@corradodebari/chat-with-the-oracle-db-4ed274130d17",
+        "image": "https://cdn-images-1.medium.com/max/521/1*q-yXsCvU_9EVZFVksTXCBw.png",
+        "retrievedVia": "https://medium.com/feed/@corradodebari"
+      }
     },
     {
       "id": "papers-25",
@@ -500,7 +603,12 @@
       ],
       "sourceFile": null,
       "updated": null,
-      "thumbnail": "images/topics/spring-ai.svg"
+      "thumbnail": "images/papers/papers-25-f5bc8e8837f3.png",
+      "thumbnailSource": {
+        "document": "https://medium.com/@corradodebari/how-to-use-chatgpt-openai-apis-from-oracle-backend-for-spring-boot-parse-5fcc0ffa4bcd",
+        "image": "https://cdn-images-1.medium.com/max/1024/1*LRVBXAcfIMk6j0GprNqbOw.png",
+        "retrievedVia": "https://medium.com/feed/@corradodebari"
+      }
     },
     {
       "id": "papers-26",
@@ -516,7 +624,12 @@
       ],
       "sourceFile": null,
       "updated": null,
-      "thumbnail": "images/topics/oracle-ai-database.svg"
+      "thumbnail": "images/papers/papers-26-bb6a6153668e.jpg",
+      "thumbnailSource": {
+        "document": "https://medium.com/@corradodebari/add-machine-learning-functions-to-parse-platform-through-oracle-autonomous-db-1110c026e46e",
+        "image": "https://miro.medium.com/v2/resize:fit:700/1*PpIeo4VQrnGR21MPXd61cA.jpeg",
+        "retrievedVia": "https://r.jina.ai/https://medium.com/@corradodebari/add-machine-learning-functions-to-parse-platform-through-oracle-autonomous-db-1110c026e46e"
+      }
     },
     {
       "id": "papers-27",
@@ -531,7 +644,12 @@
       ],
       "sourceFile": null,
       "updated": null,
-      "thumbnail": "images/topics/oracle-ai-database.svg"
+      "thumbnail": "images/papers/papers-27-19bf94f091da.webp",
+      "thumbnailSource": {
+        "document": "https://medium.com/@corradodebari/predictive-maintenance-with-oracle-dbms-20c-3e9c5f5abefb",
+        "image": "https://miro.medium.com/v2/resize:fit:640/format:webp/1*DXNpSv1yNzZphEjC2wMnhQ.jpeg",
+        "retrievedVia": "https://r.jina.ai/https://medium.com/@corradodebari/predictive-maintenance-with-oracle-dbms-20c-3e9c5f5abefb"
+      }
     },
     {
       "id": "papers-28",
@@ -545,7 +663,12 @@
       ],
       "sourceFile": null,
       "updated": null,
-      "thumbnail": "images/topics/machine-learning.svg"
+      "thumbnail": "images/papers/papers-28-cd62fe5ca8ac.jpg",
+      "thumbnailSource": {
+        "document": "https://medium.com/@corradodebari/forecasting-2019-novel-coronavirus-2019-ncov-outbreak-using-exponential-smoothing-algorithm-for-7ede7f171448",
+        "image": "https://miro.medium.com/v2/resize:fit:700/1*oESBPNjTaKY5E6edqAoOaA.jpeg",
+        "retrievedVia": "https://r.jina.ai/https://medium.com/@corradodebari/forecasting-2019-novel-coronavirus-2019-ncov-outbreak-using-exponential-smoothing-algorithm-for-7ede7f171448"
+      }
     },
     {
       "id": "papers-29",
@@ -560,7 +683,12 @@
       ],
       "sourceFile": null,
       "updated": null,
-      "thumbnail": "images/topics/cloud-native.svg"
+      "thumbnail": "images/papers/papers-29-8a9749406b90.jpg",
+      "thumbnailSource": {
+        "document": "https://medium.com/@corradodebari/ai-use-cases-for-a-smart-city-98aba57eb2c9",
+        "image": "https://miro.medium.com/v2/resize:fit:700/1*kHJfYf7ea6_ccBPzGQddZA.jpeg",
+        "retrievedVia": "https://r.jina.ai/https://medium.com/@corradodebari/ai-use-cases-for-a-smart-city-98aba57eb2c9"
+      }
     },
     {
       "id": "papers-30",
@@ -575,7 +703,12 @@
       ],
       "sourceFile": null,
       "updated": null,
-      "thumbnail": "images/topics/oracle-ai-database.svg"
+      "thumbnail": "images/papers/papers-30-f74296f89ede.jpg",
+      "thumbnailSource": {
+        "document": "https://medium.com/@corradodebari/release-machine-learning-models-as-a-service-on-oracle-autonomous-db-aa5fa7e189b0",
+        "image": "https://miro.medium.com/v2/resize:fit:700/1*67r8bBQLDIMs7qtXfz2NrA.jpeg",
+        "retrievedVia": "https://r.jina.ai/https://medium.com/@corradodebari/release-machine-learning-models-as-a-service-on-oracle-autonomous-db-aa5fa7e189b0"
+      }
     },
     {
       "id": "papers-31",
@@ -590,7 +723,12 @@
       ],
       "sourceFile": null,
       "updated": null,
-      "thumbnail": "images/topics/oracle-ai-database.svg"
+      "thumbnail": "images/papers/papers-31-fcd8e7318ec5.png",
+      "thumbnailSource": {
+        "document": "https://medium.com/@corradodebari/machine-learning-on-oracle-autonomous-db-a-practical-example-32757ec0c1a1",
+        "image": "https://miro.medium.com/v2/resize:fit:700/1*69J2Z9wbXoHw1sZYxck2bQ.png",
+        "retrievedVia": "https://r.jina.ai/https://medium.com/@corradodebari/machine-learning-on-oracle-autonomous-db-a-practical-example-32757ec0c1a1"
+      }
     },
     {
       "id": "platforms-01",
