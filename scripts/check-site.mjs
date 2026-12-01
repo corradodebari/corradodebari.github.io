@@ -74,27 +74,37 @@ try {
     fs.writeFileSync(path.join(preview,name+'.png'),Buffer.from(capture.data,'base64'));
   }
   await cdp('Page.enable');await cdp('Runtime.enable');await cdp('Network.enable');
+  await cdp('Emulation.setFocusEmulationEnabled',{enabled:true});
   await cdp('Network.setBlockedURLs',{urls:['*googletagmanager.com*','*google-analytics.com*','*analytics.google.com*']});
   await cdp('Emulation.setDeviceMetricsOverride',{width:1440,height:1100,deviceScaleFactor:1,mobile:false});
   await navigate('index.html');
   assert.equal(await evaluate('document.querySelector("h1").textContent'),'Posts');
-  assert.equal(await evaluate('document.querySelectorAll(".post").length'),61);
+  assert.equal(await evaluate('document.querySelectorAll(".header-social .icon-btn").length'),4);
+  assert.equal(await evaluate('document.querySelector(".brand-portrait").getBoundingClientRect().width'),76);
+  assert.equal(await evaluate('getComputedStyle(document.querySelector(".brand-mark")).transform'),'matrix(2.1, 0, 0, 2.1, 0, 0)');
+  assert.equal(await evaluate('document.querySelector("#section")'),null);
+  assert.equal(await evaluate('document.querySelectorAll(".post").length'),31);
   assert.equal(await evaluate('document.querySelectorAll(".post:not([hidden])").length'),12);
   assert.equal(await evaluate('document.querySelectorAll(".post:not([data-section=papers]) img").length'),0);
   assert.equal(await evaluate('Array.from(window.dataLayer).filter(x=>x[0]==="config"&&x[1]==="G-FKZH5GRJXL").length'),1);
-  for(const post of data.posts.filter(p=>p.section!=='channels')){
+  for(const post of data.posts.filter(p=>p.section==='papers')){
     const actual=await evaluate('document.querySelector('+JSON.stringify('[data-id="'+post.id+'"] h2 a')+').getAttribute("href")');
     assert.equal(actual,post.url.replace('https://corradodebari.github.io/',''));
     if(post.sourceFile)assert.ok(fs.existsSync(path.join(root,post.sourceFile)));
     if(post.thumbnail)assert.ok(fs.existsSync(path.join(root,post.thumbnail)));
   }
   await screenshot('feed-desktop');
+  const socialPosition=await evaluate('(() => {const r=document.querySelector(".header-social .icon-btn").getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2};})()');
+  await cdp('Input.dispatchMouseEvent',{type:'mouseMoved',...socialPosition});
+  assert.equal(await evaluate('getComputedStyle(document.querySelector(".header-social .social-tooltip")).visibility'),'visible');
+  await screenshot('header-tooltip');
+  await cdp('Input.dispatchMouseEvent',{type:'mouseMoved',x:0,y:0});
   await evaluate('document.addEventListener("click",event=>event.preventDefault(),{once:true});document.querySelector(".post h2 a").click()');
   assert.equal(await evaluate('Array.from(window.dataLayer).at(-1)[1]'),'select_content');
   await evaluate('document.getElementById("load-more").click()');
   assert.equal(await evaluate('document.querySelectorAll(".post:not([hidden])").length'),24);
   await navigate('index.html?topic=rag&topic=workflows');
-  const expected=data.posts.filter(p=>p.section!=='channels'&&(p.topics.includes('rag')||p.topics.includes('workflows'))).length;
+  const expected=data.posts.filter(p=>p.section==='papers'&&(p.topics.includes('rag')||p.topics.includes('workflows'))).length;
   assert.ok((await evaluate('document.getElementById("result-count").textContent')).includes('of '+expected+' posts'));
   await evaluate('document.getElementById("clear-filters").click()');
   assert.equal(await evaluate('location.search'),'');
@@ -102,7 +112,10 @@ try {
   assert.equal(await evaluate('document.getElementById("empty-state").hidden'),false);
   await evaluate('document.getElementById("reset-empty").click()');
   assert.equal(await evaluate('document.querySelectorAll(".post:not([hidden])").length'),12);
-  await navigate('index.html?section=platforms');
+  await navigate('index.html?section=projects');
+  assert.equal(await evaluate('document.querySelectorAll(".post").length'),31);
+  assert.equal(await evaluate('document.querySelectorAll(".post:not([data-section=papers])").length'),0);
+  await navigate('projects.html');
   assert.equal(await evaluate('document.querySelectorAll(".post:not([hidden])").length'),3);
   assert.equal(await evaluate('document.querySelectorAll(".post:not([hidden]) img").length'),0);
   await navigate('index.html');
@@ -121,8 +134,15 @@ try {
     assert.equal(await evaluate('document.querySelector("h1").textContent'),section.title);
     assert.equal(await evaluate('document.querySelectorAll(".post").length'),data.posts.filter(p=>p.section===section.id).length);
     assert.equal(await evaluate('Array.from(window.dataLayer).filter(x=>x[0]==="config"&&x[1]==="G-FKZH5GRJXL").length'),1);
+    assert.equal(await evaluate('Array.from(document.links).filter(a => ["channels.html","platforms.html"].includes(a.getAttribute("href"))).length'),0);
   }
   await navigate('about.html');
+  assert.equal(await evaluate('document.querySelector(".nav-caption").textContent'),'EXPLORE MY ACTIVITIES');
+  assert.equal(await evaluate('document.querySelectorAll(".about-contact .social-tooltip").length'),4);
+  assert.ok(await evaluate('Array.from(document.querySelectorAll(".about-contact .icon-btn")).every(a=>document.getElementById(a.getAttribute("aria-describedby"))?.textContent.length>20)'));
+  await evaluate('document.querySelector(".about-contact .icon-btn").focus()');
+  assert.equal(await evaluate('getComputedStyle(document.querySelector(".about-contact .social-tooltip")).visibility'),'visible');
+  await evaluate('document.activeElement.blur();window.scrollTo(0,0)');
   assert.ok((await evaluate('document.querySelector(".about").textContent')).includes('25 years'));
   await screenshot('about-desktop');
   await navigate('index.html');
@@ -135,11 +155,12 @@ try {
   await evaluate('document.querySelector(".theme-toggle").click()');
   for(const width of [375,320]){
     await cdp('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:true});
-    for(const file of ['index.html','topics.html','papers.html','about.html','initiatives.html']){
+    for(const file of ['index.html','topics.html','papers.html','projects.html','about.html','initiatives.html']){
       await navigate(file);
       assert.equal(await evaluate('document.documentElement.scrollWidth <= window.innerWidth'),true,'Horizontal overflow: '+file+' at '+width);
     }
     await navigate('index.html');
+    assert.equal(await evaluate('document.querySelectorAll(".header-social .icon-btn").length'),4);
     if(width===375)await screenshot('feed-mobile');
     await evaluate('document.querySelector(".topic-filter summary").click()');
     assert.equal(await evaluate('document.querySelector(".topic-filter fieldset").getBoundingClientRect().right <= innerWidth'),true);
@@ -147,9 +168,9 @@ try {
   }
   await cdp('Emulation.setScriptExecutionDisabled',{value:true});
   await navigate('index.html');
-  assert.equal(await evaluate('document.querySelectorAll(".post:not([hidden])").length'),61);
+  assert.equal(await evaluate('document.querySelectorAll(".post:not([hidden])").length'),31);
   assert.equal(errors.length,0,'Browser errors: '+errors.join('; '));
-  console.log('PASS: 8 pages, 64 links, topic OR filters, URL/back, empty/reset, sections, pagination, Analytics queue, dark theme, mobile overflow and no-JavaScript content.');
+  console.log('PASS: 7 pages, 61 links, Papers-only Feed, social tooltips, Projects, no Channels, face crop, topic OR filters, URL/back, empty/reset, sections, pagination, Analytics queue, dark theme, mobile overflow and no-JavaScript content.');
   console.log('Screenshots saved to .site-preview/. Analytics network requests were blocked during checks.');
 } finally {
   if(socket)socket.close();

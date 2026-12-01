@@ -4,12 +4,14 @@ The site remains a static GitHub Pages site. Generated HTML is committed and can
 
 ## Content and navigation
 
-- `data/content.json` is the canonical catalog: 64 migrated entries across the five original sections, with 15 topics.
-- `scripts/build-site.mjs` generates `index.html`, `topics.html`, `papers.html`, `platforms.html`, `training.html`, `channels.html`, `initiatives.html`, and `about.html`.
-- The homepage is Feed, with the heading **Posts**. It contains 61 individual items. The three channel directory links have their own page.
+- `data/content.json` is the canonical catalog: 61 entries across Papers, Projects, Training and Initiatives, with 15 topics.
+- `scripts/build-site.mjs` generates `index.html`, `topics.html`, `papers.html`, `projects.html`, `training.html`, `initiatives.html`, and `about.html`.
+- The homepage is Feed, with the heading **Posts**. It contains only the 31 Papers; other content is available in its dedicated section. Channels has been removed. Topic counts refer to Papers.
 - `templates/about.html` retains the full biography. `templates/social.html` retains social links. `templates/seo.html` retains the original SEO and structured data, with per-page titles, descriptions, and canonical URLs applied at build time.
 - `assets/site.css` styles the new pages; `assets/site.js` provides progressive enhancement for search, filters, sorting, pagination, and interaction tracking. The existing shared theme remains available on every page.
 - Existing article URLs and their HTML/Markdown rendering remain valid.
+- The homepage header and About me share four social links with descriptive tooltips on hover and focus. Edit their labels and messages in `templates/social.html`.
+- The header portrait uses the original `io.jpg`, enlarged and cropped around the face with CSS. The original photograph is preserved.
 
 ## Add or edit a post
 
@@ -33,10 +35,10 @@ External items without a dedicated local file have no date and sort after dated 
 
 ### Topics and filters
 
-Filters match any selected topic (OR). Search and section filters narrow those matches (AND). URL parameters are shareable, for example:
+Filters match any selected topic (OR). Search narrows those matches (AND). Each page is scoped to its own section; the Feed is always scoped to Papers. URL parameters are shareable, for example:
 
 ```text
-index.html?topic=rag&topic=workflows&section=papers
+index.html?topic=rag&topic=workflows
 papers.html?q=Oracle&sort=oldest
 ```
 

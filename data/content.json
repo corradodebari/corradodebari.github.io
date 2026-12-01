@@ -7,22 +7,16 @@
       "description": "Articles, tutorials and practical guides for building with AI."
     },
     {
-      "id": "platforms",
-      "title": "Platforms/Demos Contributions",
-      "label": "Platforms / Demos",
-      "description": "Platforms, open-source projects and demos I contribute to."
+      "id": "projects",
+      "title": "Projects",
+      "label": "Projects",
+      "description": "Open-source projects, tools and demos I contribute to."
     },
     {
       "id": "training",
       "title": "Training and Certifications",
       "label": "Training",
       "description": "A continuing journey through AI, machine learning and cloud technologies."
-    },
-    {
-      "id": "channels",
-      "title": "AI posts by channels",
-      "label": "Channels",
-      "description": "Find my articles and contributions across the web."
     },
     {
       "id": "initiatives",
@@ -602,7 +596,7 @@
       "id": "platforms-01",
       "title": "Oracle AI Optimizer and Toolkit",
       "url": "https://github.com/oracle/ai-optimizer",
-      "section": "platforms",
+      "section": "projects",
       "subtype": "",
       "description": "A low-code toolkit for building, experimenting with and exporting AI applications.",
       "topics": [
@@ -618,7 +612,7 @@
       "id": "platforms-02",
       "title": "Spring AI for RAG on Oracle 23ai",
       "url": "https://github.com/oracle-devrel/springai-rag-db23ai/",
-      "section": "platforms",
+      "section": "projects",
       "subtype": "",
       "description": "Build retrieval-augmented applications with Spring AI and Oracle Database.",
       "topics": [
@@ -633,7 +627,7 @@
       "id": "platforms-03",
       "title": "Vector 3D explorer",
       "url": "https://github.com/corradodebari/vector_3D_explorer",
-      "section": "platforms",
+      "section": "projects",
       "subtype": "",
       "description": "Explore vector representations and similarity in an interactive three-dimensional space.",
       "topics": [
@@ -767,42 +761,6 @@
       "topics": [
         "machine-learning"
       ],
-      "sourceFile": null,
-      "updated": null,
-      "thumbnail": null
-    },
-    {
-      "id": "channels-01",
-      "title": "Oracle AI Blogs",
-      "url": "https://blogs.oracle.com/authors/corrado-de-bari",
-      "section": "channels",
-      "subtype": "",
-      "description": "Articles and technical perspectives on the Oracle blog.",
-      "topics": [],
-      "sourceFile": null,
-      "updated": null,
-      "thumbnail": null
-    },
-    {
-      "id": "channels-02",
-      "title": "Medium",
-      "url": "https://medium.com/@corradodebari",
-      "section": "channels",
-      "subtype": "",
-      "description": "Tutorials, experiments and longer reads on AI and data.",
-      "topics": [],
-      "sourceFile": null,
-      "updated": null,
-      "thumbnail": null
-    },
-    {
-      "id": "channels-03",
-      "title": "LinkedIn Documents",
-      "url": "https://www.linkedin.com/in/corradodebari/details/featured/",
-      "section": "channels",
-      "subtype": "",
-      "description": "Featured documents, presentations and professional updates.",
-      "topics": [],
       "sourceFile": null,
       "updated": null,
       "thumbnail": null

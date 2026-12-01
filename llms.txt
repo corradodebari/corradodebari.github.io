@@ -19,7 +19,7 @@ Developer Evangelist resources on Oracle, Generative AI, Oracle AI Database, RAG
 - Posts: https://corradodebari.github.io/
 - Topics: https://corradodebari.github.io/topics.html
 - Papers: https://corradodebari.github.io/papers.html
-- Platforms and demos: https://corradodebari.github.io/platforms.html
+- Projects: https://corradodebari.github.io/projects.html
 - About me: https://corradodebari.github.io/about.html
 - Sitemap: https://corradodebari.github.io/sitemap.xml
 - Robots policy: https://corradodebari.github.io/robots.txt

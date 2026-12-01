@@ -41,12 +41,13 @@ html[data-theme="dark"] .site a:hover { color: var(--accent); }
 .site-header { border-bottom: 1px solid var(--line); background: var(--surface); }
 .header-inner { max-width: 1240px; min-height: 100px; padding: 20px 76px 20px 36px; margin: auto; display: flex; justify-content: space-between; align-items: center; gap: 20px; }
 .brand { display: flex; gap: 13px; align-items: center; }
-.brand-mark { width: 44px; height: 44px; display: block; flex-shrink: 0; border-radius: 50%; object-fit: cover; object-position: center; border: 1px solid var(--line); }
+.brand-portrait { width: 76px; height: 76px; display: block; flex-shrink: 0; border-radius: 50%; overflow: hidden; border: 1px solid var(--line); }
+.brand-mark { width: 100%; height: 100%; display: block; object-fit: cover; transform: scale(2.1); transform-origin: 51% 30%; }
 .brand strong { display: block; font-size: 19px; line-height: 1.4; letter-spacing: -.5px; }
 .brand small { display: block; color: var(--muted); font-size: 11px; margin-top: 3px; letter-spacing: .15px; }
 .header-links { display: flex; align-items: center; gap: 26px; font-size: 13px; font-weight: 550; }
 .site .header-links a[aria-current] { color: var(--accent); }
-.site .theme-toggle { position: absolute; top: 31px; right: max(20px, calc((100vw - 1200px) / 2)); width: 36px; height: 36px; background: var(--surface-soft); border: 1px solid var(--line); color: var(--ink); box-shadow: none; z-index: 3; }
+.site .theme-toggle { position: absolute; top: 40px; right: max(20px, calc((100vw - 1200px) / 2)); width: 36px; height: 36px; background: var(--surface-soft); border: 1px solid var(--line); color: var(--ink); box-shadow: none; z-index: 3; }
 .site .theme-toggle svg { width: 17px; height: 17px; }
 .site-layout { max-width: 1240px; padding: 0 36px; margin: auto; display: grid; grid-template-columns: 215px minmax(0, 1fr); gap: 56px; min-height: calc(100vh - 190px); }
 .sidebar { position: sticky; top: 24px; align-self: start; padding: 37px 24px 24px 0; border-right: 1px solid var(--line); min-height: 620px; }
@@ -126,7 +127,10 @@ html[data-theme="dark"] .site a:hover { color: var(--accent); }
 .about-contact { margin-top: 36px; padding-top: 25px; border-top: 1px solid var(--line); }
 .about-contact h2 { font-size: 24px; letter-spacing: -.5px; }
 .about-contact p { font-size: 13px; }
-.social { display: flex; gap: 10px; }
+.social { display: flex; gap: 10px; position: relative; }
+.social-tooltip { position: absolute; top: calc(100% + 10px); left: 0; z-index: 10; width: 230px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--ink); color: var(--surface); font-size: 12px; font-weight: 400; line-height: 1.5; visibility: hidden; opacity: 0; pointer-events: none; }
+.header-social .social-tooltip { left: auto; right: 0; }
+.icon-btn:hover .social-tooltip, .icon-btn:focus .social-tooltip { visibility: visible; opacity: 1; }
 .icon-btn { display: flex; width: 38px; height: 38px; align-items: center; justify-content: center; border: 1px solid var(--line); border-radius: 50%; background: var(--surface-soft) !important; }
 .icon-btn svg { width: 16px; height: 16px; fill: var(--ink); }
 .site-footer { max-width: 1168px; margin: auto; border-top: 1px solid var(--line); padding: 24px 0; display: flex; justify-content: space-between; gap: 16px; color: var(--muted); font-size: 11px; }
@@ -142,13 +146,16 @@ html[data-theme="dark"] .site a:hover { color: var(--accent); }
   .search-field { flex-basis: 100%; }
 }
 @media (max-width: 700px) {
-  .header-inner { min-height: 85px; padding: 18px 62px 18px 20px; gap: 10px; }
+  .header-inner { min-height: 85px; padding: 18px 62px 18px 20px; gap: 16px; flex-wrap: wrap; }
   .brand { gap: 9px; }
-  .brand-mark { width: 35px; height: 35px; }
+  .brand-portrait { width: 56px; height: 56px; }
   .brand strong { font-size: 16px; }
   .brand small { font-size: 9px; max-width: 200px; }
-  .header-links { gap: 0; font-size: 11px; }
-  .header-links a:last-child { display: none; }
+  .header-links { gap: 16px; font-size: 11px; }
+  .site[data-page="feed"] .header-links { width: 100%; justify-content: space-between; }
+  .header-links .header-github { display: none; }
+  .header-social .social { gap: 6px; }
+  .header-social .icon-btn { width: 32px; height: 32px; }
   .site .theme-toggle { top: 26px; right: 16px; width: 32px; height: 32px; }
   .site-layout { display: block; padding: 0 20px; }
   .sidebar { position: static; border: 0; border-bottom: 1px solid var(--line); min-height: auto; padding: 13px 0; display: flex; overflow-x: auto; gap: 14px; scrollbar-width: thin; }
