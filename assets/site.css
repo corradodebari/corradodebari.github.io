@@ -130,6 +130,7 @@ body.paper-page > #content img { max-width: 100%; height: auto; }
 .topic-card h2 { font-size: 19px; line-height: 1.35; letter-spacing: -.3px; margin: 22px 0 8px; }
 .topic-card p { color: var(--muted); font-size: 12px; line-height: 1.8; margin: 0; }
 .about { display: grid; grid-template-columns: 150px minmax(0,1fr); gap: 32px; border-top: 1px solid var(--line); padding-top: 30px; }
+html[data-theme="dark"] .site[data-page="about"] .avatar { background: var(--surface); border-color: var(--surface); }
 .avatar img { width: 150px; height: 150px; border-radius: 50%; object-fit: cover; object-position: center; }
 .about p { margin: 0 0 18px; color: var(--ink) !important; }
 .about-contact { margin-top: 36px; padding-top: 25px; border-top: 1px solid var(--line); }
