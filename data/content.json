@@ -122,6 +122,13 @@
       "thumbnailSource": {
         "document": "private-ai.md",
         "image": "images/db-ai-engine/cover_db_agent.png"
+      },
+      "order": 1,
+      "published": "2026-11-27",
+      "publicationSource": {
+        "platform": "LinkedIn",
+        "url": "https://www.linkedin.com/posts/corradodebari_oracledb-agent-agentspec-activity-7532049050347638784-MIIq",
+        "evidence": "datePublished"
       }
     },
     {
@@ -143,6 +150,13 @@
       "thumbnailSource": {
         "document": "microtx-workflows-skill.md",
         "image": "images/cover-skill-microtx.png"
+      },
+      "order": 2,
+      "published": "2026-06-16",
+      "publicationSource": {
+        "platform": "LinkedIn",
+        "url": "https://www.linkedin.com/posts/corradodebari_oracle-microtx-codex-activity-7472663900803682305-9BXV",
+        "evidence": "datePublished"
       }
     },
     {
@@ -163,6 +177,13 @@
       "thumbnailSource": {
         "document": "kg-extraction-design-v1.md",
         "image": "images/highlevel_kg.png"
+      },
+      "order": 3,
+      "published": "2026-06-08",
+      "publicationSource": {
+        "platform": "LinkedIn",
+        "url": "https://www.linkedin.com/posts/corradodebari_graphrag-pgql-oracledb-activity-7469813177816453120-wTvI",
+        "evidence": "datePublished"
       }
     },
     {
@@ -183,6 +204,12 @@
       "thumbnailSource": {
         "document": "llm_chat_human_in_loop_rag_openai.md",
         "image": "images/CoverMicroTxChatbot.png"
+      },
+      "order": 4,
+      "published": "2026-06-12",
+      "publicationSource": {
+        "evidence": "author-confirmed",
+        "confirmedOn": "2026-12-02"
       }
     },
     {
@@ -203,6 +230,13 @@
       "thumbnailSource": {
         "document": "llm_chat_human_in_loop.md",
         "image": "images/CoverMicroTxChatbot.png"
+      },
+      "order": 5,
+      "published": "2026-06-19",
+      "publicationSource": {
+        "platform": "LinkedIn",
+        "url": "https://www.linkedin.com/posts/corradodebari_oracle-microtx-agenticai-activity-7473669709662507008-05wV",
+        "evidence": "datePublished"
       }
     },
     {
@@ -222,6 +256,13 @@
       "thumbnailSource": {
         "document": "microtx_workflow_worker.md",
         "image": "images/microtx-custom-worker.png"
+      },
+      "order": 6,
+      "published": "2026-06-26",
+      "publicationSource": {
+        "platform": "LinkedIn",
+        "url": "https://www.linkedin.com/posts/corradodebari_oracle-microtx-agenticai-activity-7476311783096508416-Psrg",
+        "evidence": "datePublished"
       }
     },
     {
@@ -244,6 +285,13 @@
       "thumbnailSource": {
         "document": "graphrag-oracle-builder.md",
         "image": "images/graph/cover-graphrag-skill.png"
+      },
+      "order": 7,
+      "published": "2026-04-15",
+      "publicationSource": {
+        "platform": "LinkedIn",
+        "url": "https://www.linkedin.com/posts/corradodebari_graphrag-pgql-skill-activity-7450225606945927168-20In",
+        "evidence": "datePublished"
       }
     },
     {
@@ -263,6 +311,13 @@
       "thumbnailSource": {
         "document": "GraphTutorial1.md",
         "image": "images/graph/person_knows.png"
+      },
+      "order": 8,
+      "published": "2026-03-27",
+      "publicationSource": {
+        "platform": "LinkedIn",
+        "url": "https://www.linkedin.com/posts/corradodebari_oracle-sql-property-graph-tutorial-ep1-activity-7443311677011550208-PNFK",
+        "evidence": "datePublished"
       }
     },
     {
@@ -283,6 +338,13 @@
       "thumbnailSource": {
         "document": "mix_tab_search.md",
         "image": "images/cover2.png"
+      },
+      "order": 9,
+      "published": "2026-01-26",
+      "publicationSource": {
+        "platform": "LinkedIn",
+        "url": "https://www.linkedin.com/posts/corradodebari_turning-tabular-data-into-an-embedding-vector-activity-7421514102230908928-vRrF",
+        "evidence": "datePublished"
       }
     },
     {
@@ -303,6 +365,13 @@
       "thumbnailSource": {
         "document": "https://raw.githubusercontent.com/corradodebari/wayflow_samples/main/eval.md",
         "image": "https://raw.githubusercontent.com/corradodebari/wayflow_samples/main/images/coverTesting.png"
+      },
+      "order": 10,
+      "published": "2025-12-27",
+      "publicationSource": {
+        "platform": "LinkedIn",
+        "url": "https://www.linkedin.com/posts/corradodebari_%F0%9D%90%80%F0%9D%90%AE%F0%9D%90%AD%F0%9D%90%A8%F0%9D%90%A6%F0%9D%90%9A%F0%9D%90%AD%F0%9D%90%9E%F0%9D%90%9D-%F0%9D%90%8D%F0%9D%90%8B2%F0%9D%90%92%F0%9D%90%90%F0%9D%90%8B-%F0%9D%90%AD%F0%9D%90%9E%F0%9D%90%AC%F0%9D%90%AD%F0%9D%90%A2-activity-7410728473842933760-7d_7",
+        "evidence": "datePublished"
       }
     },
     {
@@ -325,6 +394,13 @@
       "thumbnailSource": {
         "document": "https://raw.githubusercontent.com/corradodebari/wayflow_samples/main/basic_sqlcl_mcp_agent.md",
         "image": "https://raw.githubusercontent.com/corradodebari/wayflow_samples/main/images/cover2.png"
+      },
+      "order": 11,
+      "published": "2025-12-09",
+      "publicationSource": {
+        "platform": "LinkedIn",
+        "url": "https://www.linkedin.com/posts/corradodebari_lets-continue-the-%F0%9D%90%96%F0%9D%90%9A%F0%9D%90%B2%F0%9D%90%85%F0%9D%90%A5%F0%9D%90%A8%F0%9D%90%B0-walkthrough-activity-7404255053232177152-vtLQ",
+        "evidence": "datePublished"
       }
     },
     {
@@ -347,6 +423,13 @@
       "thumbnailSource": {
         "document": "https://raw.githubusercontent.com/corradodebari/wayflow_samples/main/basic_agent.md",
         "image": "https://raw.githubusercontent.com/corradodebari/wayflow_samples/main/images/cover.png"
+      },
+      "order": 12,
+      "published": "2025-12-02",
+      "publicationSource": {
+        "platform": "LinkedIn",
+        "url": "https://www.linkedin.com/posts/corradodebari_ive-introduced-%F0%9D%90%96%F0%9D%90%9A%F0%9D%90%B2%F0%9D%90%85%F0%9D%90%A5%F0%9D%90%A8%F0%9D%90%B0-framework-activity-7401594742951526401-R93j",
+        "evidence": "datePublished"
       }
     },
     {
@@ -368,6 +451,12 @@
       "thumbnailSource": {
         "document": "AI_SpringAI_RAG_OBAAS_Paper.md",
         "image": "images/obaas_cover.jpg"
+      },
+      "order": 13,
+      "published": "2025-09-12",
+      "publicationSource": {
+        "evidence": "author-confirmed",
+        "confirmedOn": "2026-12-02"
       }
     },
     {
@@ -389,6 +478,13 @@
       "thumbnailSource": {
         "document": "AI_SpringAI_RAG_Paper_final.md",
         "image": "images/download.png"
+      },
+      "order": 14,
+      "published": "2025-09-12",
+      "publicationSource": {
+        "platform": "LinkedIn",
+        "url": "https://www.linkedin.com/pulse/exploring-spring-ai-rag-oracle-optimizer-toolkit-outcome-de-bari-zzyve",
+        "evidence": "published-label"
       }
     },
     {
@@ -408,6 +504,13 @@
       "thumbnailSource": {
         "document": "vllm.md",
         "image": "images/vllm.png"
+      },
+      "order": 15,
+      "published": "2025-09-15",
+      "publicationSource": {
+        "platform": "LinkedIn",
+        "url": "https://www.linkedin.com/posts/corradodebari_i-loveusing%F0%9D%90%8E%F0%9D%90%A5%F0%9D%90%A5%F0%9D%90%9A%F0%9D%90%A6%F0%9D%90%9Ato-test-llms-on-activity-7373295825805815808-EOIc",
+        "evidence": "datePublished"
       }
     },
     {
@@ -427,6 +530,12 @@
       "thumbnailSource": {
         "document": "https://raw.githubusercontent.com/corradodebari/vectorsearch/main/README.md",
         "image": "https://raw.githubusercontent.com/corradodebari/vectorsearch/main/cover.png"
+      },
+      "order": 16,
+      "published": "2025-05-21",
+      "publicationSource": {
+        "evidence": "author-confirmed",
+        "confirmedOn": "2026-12-02"
       }
     },
     {
@@ -447,6 +556,12 @@
       "thumbnailSource": {
         "document": "selectai_local_db.md",
         "image": "images/dalleSQL.jpeg"
+      },
+      "order": 17,
+      "published": "2025-06-05",
+      "publicationSource": {
+        "evidence": "author-confirmed",
+        "confirmedOn": "2026-12-02"
       }
     },
     {
@@ -467,6 +582,14 @@
         "document": "https://medium.com/@corradodebari/23-episode-2-974cf4339bfe",
         "image": "https://cdn-images-1.medium.com/max/1024/1*-KBTvPjRZHWUR0wgD9mx1w.png",
         "retrievedVia": "https://medium.com/feed/@corradodebari"
+      },
+      "order": 18,
+      "published": "2025-03-04",
+      "publicationSource": {
+        "platform": "Medium",
+        "url": "https://medium.com/@corradodebari/23-episode-2-974cf4339bfe",
+        "evidence": "profile-listing",
+        "listingUrl": "https://medium.com/@corradodebari"
       }
     },
     {
@@ -487,6 +610,13 @@
         "document": "https://medium.com/@corradodebari/lets-streaming-with-genai-in-oracle-db23ai-e0c7df32e9e9",
         "image": "https://cdn-images-1.medium.com/max/576/1*lrBePv8OHRONfA9TZ-8vCg.png",
         "retrievedVia": "https://medium.com/feed/@corradodebari"
+      },
+      "order": 19,
+      "published": "2025-02-27",
+      "publicationSource": {
+        "platform": "Medium",
+        "url": "https://medium.com/@corradodebari/lets-streaming-with-genai-in-oracle-db23ai-e0c7df32e9e9",
+        "evidence": "published-label"
       }
     },
     {
@@ -507,6 +637,13 @@
         "document": "https://medium.com/@corradodebari/rag-proof-of-concepts-without-risks-part-3-69d30f2b1a29",
         "image": "https://cdn-images-1.medium.com/max/1024/0*9wyZw5z9x_nlrtVr",
         "retrievedVia": "https://medium.com/feed/@corradodebari"
+      },
+      "order": 20,
+      "published": "2025-01-21",
+      "publicationSource": {
+        "platform": "Medium",
+        "url": "https://medium.com/@corradodebari/rag-proof-of-concepts-without-risks-part-3-69d30f2b1a29",
+        "evidence": "published-label"
       }
     },
     {
@@ -527,6 +664,14 @@
         "document": "https://medium.com/@corradodebari/rag-proof-of-concepts-without-risks-part-2-3122e9c38cba",
         "image": "https://cdn-images-1.medium.com/max/361/0*wp7BiUrnIGdTB_0b.png",
         "retrievedVia": "https://medium.com/feed/@corradodebari"
+      },
+      "order": 21,
+      "published": "2024-12-17",
+      "publicationSource": {
+        "platform": "Medium",
+        "url": "https://medium.com/@corradodebari/rag-proof-of-concepts-without-risks-part-2-3122e9c38cba",
+        "evidence": "profile-listing",
+        "listingUrl": "https://medium.com/@corradodebari"
       }
     },
     {
@@ -547,6 +692,13 @@
         "document": "https://medium.com/@corradodebari/rag-proof-of-concepts-without-risks-9c2f7b4ddc0c",
         "image": "https://cdn-images-1.medium.com/max/361/1*8YX5kF5MzEczerw_qdVq-Q.png",
         "retrievedVia": "https://medium.com/feed/@corradodebari"
+      },
+      "order": 22,
+      "published": "2024-11-15",
+      "publicationSource": {
+        "platform": "Medium",
+        "url": "https://medium.com/@corradodebari/rag-proof-of-concepts-without-risks-9c2f7b4ddc0c",
+        "evidence": "published-label"
       }
     },
     {
@@ -568,6 +720,13 @@
         "document": "https://medium.com/@corradodebari/oracle-autonomus-db-select-ai-and-spring-boot-to-talk-with-your-db-62594aaf141a",
         "image": "https://cdn-images-1.medium.com/max/1024/1*tLNFSzfII4Qmo4iwHsPEvQ.png",
         "retrievedVia": "https://medium.com/feed/@corradodebari"
+      },
+      "order": 23,
+      "published": "2024-02-07",
+      "publicationSource": {
+        "platform": "LinkedIn",
+        "url": "https://www.linkedin.com/pulse/oracle-autonomus-db-select-ai-spring-boot-talk-your-corrado-de-bari-zjcyf",
+        "evidence": "published-label"
       }
     },
     {
@@ -588,6 +747,13 @@
         "document": "https://medium.com/@corradodebari/chat-with-the-oracle-db-4ed274130d17",
         "image": "https://cdn-images-1.medium.com/max/521/1*q-yXsCvU_9EVZFVksTXCBw.png",
         "retrievedVia": "https://medium.com/feed/@corradodebari"
+      },
+      "order": 24,
+      "published": "2023-07-19",
+      "publicationSource": {
+        "platform": "LinkedIn",
+        "url": "https://www.linkedin.com/pulse/chat-oracle-db-corrado-de-bari",
+        "evidence": "published-label"
       }
     },
     {
@@ -608,6 +774,13 @@
         "document": "https://medium.com/@corradodebari/how-to-use-chatgpt-openai-apis-from-oracle-backend-for-spring-boot-parse-5fcc0ffa4bcd",
         "image": "https://cdn-images-1.medium.com/max/1024/1*LRVBXAcfIMk6j0GprNqbOw.png",
         "retrievedVia": "https://medium.com/feed/@corradodebari"
+      },
+      "order": 25,
+      "published": "2023-06-05",
+      "publicationSource": {
+        "platform": "Medium",
+        "url": "https://medium.com/@corradodebari/how-to-use-chatgpt-openai-apis-from-oracle-backend-for-spring-boot-parse-5fcc0ffa4bcd",
+        "evidence": "published-label"
       }
     },
     {
@@ -629,6 +802,13 @@
         "document": "https://medium.com/@corradodebari/add-machine-learning-functions-to-parse-platform-through-oracle-autonomous-db-1110c026e46e",
         "image": "https://miro.medium.com/v2/resize:fit:700/1*PpIeo4VQrnGR21MPXd61cA.jpeg",
         "retrievedVia": "https://r.jina.ai/https://medium.com/@corradodebari/add-machine-learning-functions-to-parse-platform-through-oracle-autonomous-db-1110c026e46e"
+      },
+      "order": 26,
+      "published": "2022-11-21",
+      "publicationSource": {
+        "platform": "Medium",
+        "url": "https://medium.com/@corradodebari/add-machine-learning-functions-to-parse-platform-through-oracle-autonomous-db-1110c026e46e",
+        "evidence": "published-label"
       }
     },
     {
@@ -649,6 +829,13 @@
         "document": "https://medium.com/@corradodebari/predictive-maintenance-with-oracle-dbms-20c-3e9c5f5abefb",
         "image": "https://miro.medium.com/v2/resize:fit:640/format:webp/1*DXNpSv1yNzZphEjC2wMnhQ.jpeg",
         "retrievedVia": "https://r.jina.ai/https://medium.com/@corradodebari/predictive-maintenance-with-oracle-dbms-20c-3e9c5f5abefb"
+      },
+      "order": 27,
+      "published": "2020-04-06",
+      "publicationSource": {
+        "platform": "Medium",
+        "url": "https://medium.com/data-science/predictive-maintenance-with-oracle-dbms-20c-3e9c5f5abefb",
+        "evidence": "published-label"
       }
     },
     {
@@ -668,6 +855,13 @@
         "document": "https://medium.com/@corradodebari/forecasting-2019-novel-coronavirus-2019-ncov-outbreak-using-exponential-smoothing-algorithm-for-7ede7f171448",
         "image": "https://miro.medium.com/v2/resize:fit:700/1*oESBPNjTaKY5E6edqAoOaA.jpeg",
         "retrievedVia": "https://r.jina.ai/https://medium.com/@corradodebari/forecasting-2019-novel-coronavirus-2019-ncov-outbreak-using-exponential-smoothing-algorithm-for-7ede7f171448"
+      },
+      "order": 28,
+      "published": "2020-02-04",
+      "publicationSource": {
+        "platform": "Medium",
+        "url": "https://medium.com/@corradodebari/forecasting-2019-novel-coronavirus-2019-ncov-outbreak-using-exponential-smoothing-algorithm-for-7ede7f171448",
+        "evidence": "published-label"
       }
     },
     {
@@ -688,6 +882,13 @@
         "document": "https://medium.com/@corradodebari/ai-use-cases-for-a-smart-city-98aba57eb2c9",
         "image": "https://miro.medium.com/v2/resize:fit:700/1*kHJfYf7ea6_ccBPzGQddZA.jpeg",
         "retrievedVia": "https://r.jina.ai/https://medium.com/@corradodebari/ai-use-cases-for-a-smart-city-98aba57eb2c9"
+      },
+      "order": 29,
+      "published": "2020-01-17",
+      "publicationSource": {
+        "platform": "Medium",
+        "url": "https://medium.com/@corradodebari/ai-use-cases-for-a-smart-city-98aba57eb2c9",
+        "evidence": "published-label"
       }
     },
     {
@@ -708,6 +909,13 @@
         "document": "https://medium.com/@corradodebari/release-machine-learning-models-as-a-service-on-oracle-autonomous-db-aa5fa7e189b0",
         "image": "https://miro.medium.com/v2/resize:fit:700/1*67r8bBQLDIMs7qtXfz2NrA.jpeg",
         "retrievedVia": "https://r.jina.ai/https://medium.com/@corradodebari/release-machine-learning-models-as-a-service-on-oracle-autonomous-db-aa5fa7e189b0"
+      },
+      "order": 30,
+      "published": "2019-08-07",
+      "publicationSource": {
+        "platform": "Medium",
+        "url": "https://medium.com/@corradodebari/release-machine-learning-models-as-a-service-on-oracle-autonomous-db-aa5fa7e189b0",
+        "evidence": "published-label"
       }
     },
     {
@@ -728,6 +936,13 @@
         "document": "https://medium.com/@corradodebari/machine-learning-on-oracle-autonomous-db-a-practical-example-32757ec0c1a1",
         "image": "https://miro.medium.com/v2/resize:fit:700/1*69J2Z9wbXoHw1sZYxck2bQ.png",
         "retrievedVia": "https://r.jina.ai/https://medium.com/@corradodebari/machine-learning-on-oracle-autonomous-db-a-practical-example-32757ec0c1a1"
+      },
+      "order": 31,
+      "published": "2019-05-16",
+      "publicationSource": {
+        "platform": "Medium",
+        "url": "https://medium.com/@corradodebari/machine-learning-on-oracle-autonomous-db-a-practical-example-32757ec0c1a1",
+        "evidence": "published-label"
       }
     },
     {

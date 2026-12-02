@@ -13,6 +13,12 @@ fs.mkdirSync(preview,{recursive:true});
 const profile=fs.mkdtempSync(path.join(preview,'chrome-'));
 const chromePath=process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const data=JSON.parse(fs.readFileSync(path.join(root,'data/content.json'),'utf8'));
+const papers=data.posts.filter(post=>post.section==='papers').sort((a,b)=>a.order-b.order);
+const originalPaperIds=papers.map(post=>post.id);
+const chronologicalIds=direction=>[
+  ...papers.filter(post=>post.published).sort((a,b)=>direction*a.published.localeCompare(b.published)),
+  ...papers.filter(post=>!post.published)
+].map(post=>post.id);
 const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.svg':'image/svg+xml'};
 const server=http.createServer((request,response)=>{
   const url=new URL(request.url,'http://localhost');
@@ -68,6 +74,9 @@ try {
     }
     throw Error('Navigation timeout: '+file);
   }
+  async function postIds(){
+    return evaluate('Array.from(document.querySelectorAll(".post"),post=>post.dataset.id)');
+  }
   async function screenshot(name){
     await evaluate('Promise.all(Array.from(document.images).filter(img => img.getBoundingClientRect().top < innerHeight && img.getBoundingClientRect().bottom > 0).map(img => img.decode()))');
     const capture=await cdp('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
@@ -85,11 +94,17 @@ try {
   assert.equal(await evaluate('document.querySelector("#section")'),null);
   assert.equal(await evaluate('document.querySelectorAll(".post").length'),31);
   assert.equal(await evaluate('document.querySelectorAll(".post:not([hidden])").length'),12);
+  assert.equal(await evaluate('document.getElementById("sort").value'),'original');
+  assert.deepEqual(await postIds(),originalPaperIds);
+  assert.equal(await evaluate('document.querySelectorAll(".post time").length'),papers.length);
+  assert.ok(await evaluate('Array.from(document.querySelectorAll(".post time")).every(time=>time.textContent.startsWith("Published "))'));
   assert.equal(await evaluate('document.querySelectorAll(".post:not([data-section=papers]) img").length'),0);
   assert.equal(await evaluate('Array.from(window.dataLayer).filter(x=>x[0]==="config"&&x[1]==="G-FKZH5GRJXL").length'),1);
-  for(const post of data.posts.filter(p=>p.section==='papers')){
+  for(const post of papers){
     const actual=await evaluate('document.querySelector('+JSON.stringify('[data-id="'+post.id+'"] h2 a')+').getAttribute("href")');
     assert.equal(actual,post.url.replace('https://corradodebari.github.io/',''));
+    const displayedDate=await evaluate('document.querySelector('+JSON.stringify('[data-id="'+post.id+'"] time')+')?.getAttribute("datetime") ?? null');
+    assert.equal(displayedDate,post.published);
     if(post.sourceFile)assert.ok(fs.existsSync(path.join(root,post.sourceFile)));
     if(post.thumbnail)assert.ok(fs.existsSync(path.join(root,post.thumbnail)));
   }
@@ -103,6 +118,22 @@ try {
   assert.equal(await evaluate('Array.from(window.dataLayer).at(-1)[1]'),'select_content');
   await evaluate('document.getElementById("load-more").click()');
   assert.equal(await evaluate('document.querySelectorAll(".post:not([hidden])").length'),24);
+  await navigate('index.html?sort=newest');
+  assert.deepEqual(await postIds(),chronologicalIds(-1));
+  await evaluate('document.getElementById("sort").value="oldest";document.getElementById("sort").dispatchEvent(new Event("change"))');
+  assert.equal(await evaluate('new URLSearchParams(location.search).get("sort")'),'oldest');
+  assert.deepEqual(await postIds(),chronologicalIds(1));
+  await evaluate('history.back()');await delay(200);
+  assert.equal(await evaluate('document.getElementById("sort").value'),'newest');
+  assert.deepEqual(await postIds(),chronologicalIds(-1));
+  await evaluate('document.getElementById("clear-filters").click()');
+  assert.equal(await evaluate('location.search'),'');
+  assert.equal(await evaluate('document.getElementById("sort").value'),'original');
+  assert.deepEqual(await postIds(),originalPaperIds);
+  await navigate('papers.html?sort=title');
+  assert.deepEqual(await postIds(),[...papers].sort((a,b)=>a.title.localeCompare(b.title,'en')).map(post=>post.id));
+  await evaluate('document.getElementById("clear-filters").click()');
+  assert.deepEqual(await postIds(),originalPaperIds);
   await navigate('index.html?topic=rag&topic=workflows');
   const expected=data.posts.filter(p=>p.section==='papers'&&(p.topics.includes('rag')||p.topics.includes('workflows'))).length;
   assert.ok((await evaluate('document.getElementById("result-count").textContent')).includes('of '+expected+' posts'));
@@ -116,7 +147,7 @@ try {
   assert.equal(await evaluate('document.querySelectorAll(".post").length'),31);
   assert.equal(await evaluate('document.querySelectorAll(".post:not([data-section=papers])").length'),0);
   await navigate('projects.html');
-  assert.equal(await evaluate('document.querySelectorAll(".post:not([hidden])").length'),3);
+  assert.equal(await evaluate('document.querySelectorAll(".post:not([hidden])").length'),data.posts.filter(post=>post.section==='projects').length);
   assert.equal(await evaluate('document.querySelectorAll(".post:not([hidden]) img").length'),0);
   await navigate('index.html');
   await evaluate('document.querySelector("input[value=rag]").click()');
@@ -135,6 +166,7 @@ try {
     assert.equal(await evaluate('document.querySelectorAll(".post").length'),data.posts.filter(p=>p.section===section.id).length);
     assert.equal(await evaluate('Array.from(window.dataLayer).filter(x=>x[0]==="config"&&x[1]==="G-FKZH5GRJXL").length'),1);
     assert.equal(await evaluate('Array.from(document.links).filter(a => ["channels.html","platforms.html"].includes(a.getAttribute("href"))).length'),0);
+    if(section.id==='papers')assert.deepEqual(await postIds(),originalPaperIds);
   }
   await navigate('about.html');
   assert.equal(await evaluate('document.querySelector(".nav-caption").textContent'),'EXPLORE MY ACTIVITIES');
@@ -169,8 +201,11 @@ try {
   await cdp('Emulation.setScriptExecutionDisabled',{value:true});
   await navigate('index.html');
   assert.equal(await evaluate('document.querySelectorAll(".post:not([hidden])").length'),31);
+  assert.deepEqual(await postIds(),originalPaperIds);
+  await navigate('papers.html');
+  assert.deepEqual(await postIds(),originalPaperIds);
   assert.equal(errors.length,0,'Browser errors: '+errors.join('; '));
-  console.log('PASS: 7 pages, 61 links, Papers-only Feed, social tooltips, Projects, no Channels, face crop, topic OR filters, URL/back, empty/reset, sections, pagination, Analytics queue, dark theme, mobile overflow and no-JavaScript content.');
+  console.log('PASS: 7 pages, '+data.posts.length+' links, original paper order, '+papers.length+' publication dates, chronological/title sorts and reset, Papers-only Feed, social tooltips, Projects, no Channels, face crop, topic OR filters, URL/back, empty/reset, sections, pagination, Analytics queue, dark theme, mobile overflow and no-JavaScript content.');
   console.log('Screenshots saved to .site-preview/. Analytics network requests were blocked during checks.');
 } finally {
   if(socket)socket.close();

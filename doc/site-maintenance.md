@@ -18,8 +18,8 @@ The site remains a static GitHub Pages site. Generated HTML is committed and can
 ## Add or edit a post
 
 1. Add the article, source Markdown, and images as usual.
-2. Add or edit the corresponding entry in `data/content.json`. Use a stable unique `id`, the original destination `url`, `section`, a short `description`, and topic IDs from the catalog.
-3. Set `sourceFile` to the local Markdown actually loaded by the article. If the Markdown is hosted in another repository and there is no local copy, use the local HTML file. For an external destination with no local source file, leave `sourceFile` and `updated` as `null`.
+2. Add or edit the corresponding entry in `data/content.json`. Use a stable unique `id`, the original destination `url`, `section`, a short `description`, and topic IDs from the catalog. Papers also require a unique positive integer `order` for their default position.
+3. Set `published` to the verified publication date (`YYYY-MM-DD`) and record its evidence in `publicationSource`. Leave both as `null` when the date is unknown. Set `sourceFile` to the local Markdown actually loaded by the article. If the Markdown is hosted in another repository and there is no local copy, use the local HTML file. For an external destination with no local source file, leave `sourceFile` and `updated` as `null`.
 4. Only Papers receive thumbnails. Use the **first content image in the paper**, skipping technical badges, author avatars, and site logos. Local Markdown images are selected automatically during the build. Do not substitute generic topic illustrations. See the remote-image workflow below.
 5. Run:
 
@@ -29,11 +29,15 @@ node scripts/build-site.mjs
 
 6. Add new article URLs to `sitemap.xml` and curated resources to `llms.txt` as appropriate. The generator automatically registers the navigation pages.
 
-### File dates
+### Publication dates and order
 
-The displayed **Updated** date is the source file's modification time, displayed in Europe/Rome. Each entry stores the timestamp and SHA-256 of that source. The date is refreshed when the file contents change. This preserves the captured file date across fresh clones, where filesystem modification times would otherwise reflect checkout time. Build from the working copy where the article was edited, then commit the updated catalog and generated pages together.
+Cards display **Published** using the catalog's `published` date, formatted in Europe/Rome. Publication dates are maintained explicitly and are never inferred from filesystem modification times or changed by a rebuild. For external evidence, `publicationSource` records the platform, URL and evidence (`datePublished`, `published-label` or `profile-listing`); profile evidence also includes `listingUrl`. Dates supplied directly by the author use `evidence: "author-confirmed"` and `confirmedOn`, without requiring an external source URL.
 
-External items without a dedicated local file have no date and sort after dated content for either chronological order. Undated items retain their catalog order. The A–Z sort includes all items.
+All 31 papers have publication dates: 15 from LinkedIn, 12 Medium fallback dates approved by the site owner, and four supplied directly by the author on 2026-12-02 (`papers-04`, `papers-13`, `papers-16`, `papers-17`). A Medium fallback establishes the article's publication date, not the date of a LinkedIn announcement. Leave any future unknown publication date blank; never substitute a source file's modification date.
+
+Posts and Papers default to **Original order**, using each paper's `order` field. Positions 1–31 reproduce the Papers list in commit `d2b47c82bab6569820fe5a8c9f7aaf6edf8a35e7`, independently of publication dates. Keep positions unique when adding or moving papers. This order also applies without JavaScript and after clearing filters. **Newest first** and **Oldest first** sort by publication date, with undated papers last in their original order. **Title A–Z** includes all items. Explicit sort choices remain shareable in the URL.
+
+The existing `updated` timestamp and `sourceHash` are retained only as source modification metadata. The build refreshes them when a local source changes; neither controls the displayed publication date or the default paper order.
 
 ### Paper thumbnails
 

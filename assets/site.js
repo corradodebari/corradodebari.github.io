@@ -40,6 +40,7 @@
   var search = document.getElementById('search');
   var section = document.getElementById('section');
   var sort = document.getElementById('sort');
+  var defaultSort = sort.options[0].value;
   var checks = Array.from(form.querySelectorAll('input[name="topic"]'));
   var topicDetails = form.querySelector('details');
   var count = document.getElementById('result-count');
@@ -62,7 +63,7 @@
     checks.forEach(function (check) {check.checked = params.getAll('topic').includes(check.value);});
     if (section) section.value = params.get('section') || '';
     if (section && section.selectedIndex < 0) section.value = '';
-    sort.value = ['newest','oldest','title'].includes(params.get('sort')) ? params.get('sort') : 'newest';
+    sort.value = Array.from(sort.options).some(function (option) {return option.value === params.get('sort');}) ? params.get('sort') : defaultSort;
     limit = 12;
     render();
   }
@@ -72,7 +73,7 @@
     if (search.value.trim()) url.searchParams.set('q',search.value.trim());
     selectedTopics().forEach(function (topic) {url.searchParams.append('topic',topic);});
     if (section && section.value) url.searchParams.set('section',section.value);
-    if (sort.value !== 'newest') url.searchParams.set('sort',sort.value);
+    if (sort.value !== defaultSort) url.searchParams.set('sort',sort.value);
     if (url.href !== location.href) history[push ? 'pushState' : 'replaceState']({},'',url);
   }
   function render() {
@@ -84,6 +85,7 @@
         (!topics.length || topics.some(function (topic) {return card._topics.includes(topic);}));
     });
     matches.sort(function (a,b) {
+      if (sort.value === 'original') return a._position-b._position;
       if (sort.value === 'title') return a._title.localeCompare(b._title,'en');
       if (!a.dataset.date && b.dataset.date) return 1;
       if (a.dataset.date && !b.dataset.date) return -1;
@@ -96,7 +98,7 @@
     document.getElementById('empty-state').hidden = matches.length > 0;
     more.hidden = matches.length <= limit;
     more.textContent = 'Load more '+itemPlural+' ('+Math.max(0,matches.length-limit)+') ↓';
-    clear.hidden = !query && !topics.length && !(section && section.value) && sort.value === 'newest';
+    clear.hidden = !query && !topics.length && !(section && section.value) && sort.value === defaultSort;
     document.getElementById('selected-count').textContent = topics.length ? '('+topics.length+')' : '';
     active.replaceChildren();
     checks.filter(function (c) {return c.checked;}).forEach(function (check) {
@@ -119,7 +121,7 @@
     clearTimeout(timer);
     search.value='';checks.forEach(function (c) {c.checked=false;});
     if(section)section.value='';
-    sort.value='newest';change(true);search.focus();
+    sort.value=defaultSort;change(true);search.focus();
   }
   checks.forEach(function (check) {check.addEventListener('change',function () {change(true);});});
   if(section)section.addEventListener('change',function () {change(true);});

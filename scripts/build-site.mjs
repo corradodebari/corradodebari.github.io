@@ -13,15 +13,28 @@ const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;',
 const topicById = Object.fromEntries(data.topics.map(topic => [topic.id, topic]));
 const sectionById = Object.fromEntries(data.sections.map(section => [section.id, section]));
 const ids = new Set();
+const paperOrders = new Set();
 const articleCount = updateArticleHeaders();
 
-// Persist the local file date with its fingerprint. A fresh Git checkout must
-// not silently replace a content date with the checkout timestamp.
+// Keep source modification metadata separate from verified publication dates.
 for (const post of data.posts) {
   if (ids.has(post.id)) throw new Error('Duplicate content ID: ' + post.id);
   ids.add(post.id);
   if (!sectionById[post.section]) throw new Error('Unknown section: ' + post.section);
   if (!post.topics.every(topic => topicById[topic])) throw new Error('Unknown topic in ' + post.id);
+  if (post.published && (!/^\d{4}-\d{2}-\d{2}$/.test(post.published) ||
+      !Number.isFinite(Date.parse(post.published)) || new Date(post.published).toISOString().slice(0, 10) !== post.published)) {
+    throw new Error('Invalid publication date: ' + post.id);
+  }
+  if (post.published && !post.publicationSource?.url && post.publicationSource?.evidence !== 'author-confirmed') {
+    throw new Error('Missing publication source: ' + post.id);
+  }
+  if (post.section === 'papers') {
+    if (!Number.isInteger(post.order) || post.order < 1 || paperOrders.has(post.order)) {
+      throw new Error('Missing or duplicate paper order: ' + post.id);
+    }
+    paperOrders.add(post.order);
+  }
   if (post.section === 'papers' && post.sourceFile?.endsWith('.md')) {
     const image = firstPaperImage(read(post.sourceFile));
     if (image && !/^https?:\/\//i.test(image)) {
@@ -57,9 +70,9 @@ function card(post) {
   const href = external ? post.url : post.url.slice(origin.length);
   const outbound = external ? ' target="_blank" rel="noopener noreferrer"' : '';
   const meta = '<a class="post-kind" href="'+post.section+'.html">'+esc(post.subtype || section.label)+'</a>' +
-    (post.updated ? '<span aria-hidden="true">·</span><time datetime="'+post.updated+'">Updated '+dateLabel(post.updated)+'</time>' : '') +
+    (post.published ? '<span aria-hidden="true">·</span><time datetime="'+post.published+'">Published '+dateLabel(post.published)+'</time>' : '') +
     (external ? '<span class="post-source">'+esc(new URL(post.url).hostname.replace(/^www\./,''))+' ↗</span>' : '');
-  return '<article class="post'+(post.thumbnail?' has-thumbnail':'')+'" data-id="'+post.id+'" data-section="'+post.section+'" data-topics="'+post.topics.join(' ')+'" data-date="'+(post.updated || '')+'">'+
+  return '<article class="post'+(post.thumbnail?' has-thumbnail':'')+'" data-id="'+post.id+'" data-section="'+post.section+'" data-topics="'+post.topics.join(' ')+'" data-date="'+(post.published || '')+'">'+
     '<div class="post-copy"><div class="post-meta">'+meta+'</div><h2><a data-content-link="'+post.id+'" href="'+esc(href)+'"'+outbound+'>'+esc(post.title)+'</a></h2>'+
     '<p class="post-description">'+esc(post.description)+'</p><div class="post-topics">'+post.topics.map(topicLink).join('')+'</div></div>'+
     (post.thumbnail?'<a class="post-thumbnail" data-content-link="'+post.id+'" href="'+esc(href)+'"'+outbound+' tabindex="-1" aria-hidden="true"><img src="'+esc(post.thumbnail)+'" alt="" width="480" height="300" loading="lazy" decoding="async"></a>':'')+'</article>';
@@ -78,11 +91,12 @@ function collectionLabels(section) {
 function filters(section) {
   const { search: searchLabel, plural: noun } = collectionLabels(section);
   return '<form class="filter-bar" id="filters" role="search" hidden><label class="search-field"><span aria-hidden="true">⌕</span><span class="sr-only">'+searchLabel+'</span><input id="search" type="search" placeholder="'+searchLabel+'…" autocomplete="off" maxlength="200"></label><details class="topic-filter"><summary>Topics <span id="selected-count"></span><span aria-hidden="true">⌄</span></summary><fieldset><legend>Filter by topic</legend>'+data.topics.map(t=>'<label><input type="checkbox" name="topic" value="'+t.id+'">'+esc(t.title)+'</label>').join('')+'</fieldset></details>'+
-    '<label class="select-field sort-field"><span class="sr-only">Sort '+noun+'</span><select id="sort"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="title">Title A–Z</option></select></label></form><div class="results-toolbar"><p id="result-count" role="status" aria-live="polite"></p><button id="clear-filters" class="text-button" type="button" hidden>Clear filters</button></div><div id="active-filters" class="active-filters"></div>';
+    '<label class="select-field sort-field"><span class="sr-only">Sort '+noun+'</span><select id="sort">'+(section==='papers'?'<option value="original">Original order</option>':'')+'<option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="title">Title A–Z</option></select></label></form><div class="results-toolbar"><p id="result-count" role="status" aria-live="polite"></p><button id="clear-filters" class="text-button" type="button" hidden>Clear filters</button></div><div id="active-filters" class="active-filters"></div>';
 }
-const sorted = [...data.posts].sort((a,b)=>(b.updated||'').localeCompare(a.updated||''));
 function collection(section) {
-  const posts = sorted.filter(p=>p.section===section);
+  const posts = data.posts.filter(p=>p.section===section).sort(section==='papers'
+    ? (a,b)=>a.order-b.order
+    : (a,b)=>(b.published||'').localeCompare(a.published||''));
   const { singular, plural: noun } = collectionLabels(section);
   return filters(section)+'<div id="posts" data-collection="'+(section||'')+'" data-item-singular="'+singular+'" data-item-plural="'+noun+'">'+posts.map(card).join('\n')+'</div><div id="empty-state" class="empty-state" hidden><span aria-hidden="true">⌕</span><h2>No '+noun+' found</h2><p>Try another topic or a shorter search.</p><button class="outline-button" id="reset-empty" type="button">Clear filters</button></div><button id="load-more" class="load-more" type="button" hidden>Load more '+noun+' <span aria-hidden="true">↓</span></button><noscript><p class="notice">All '+noun+' are listed below. Enable JavaScript to search and filter them.</p></noscript>';
 }
@@ -127,7 +141,7 @@ let sitemap=read('sitemap.xml');
 for(const file of ['topics.html','about.html',...data.sections.map(s=>s.id+'.html')]) {
   if(!sitemap.includes('<loc>'+origin+file+'</loc>')) sitemap=sitemap.replace('</urlset>', '  <url><loc>'+origin+file+'</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>\n</urlset>');
 }
-sitemap=sitemap.replace(/(<loc>https:\/\/corradodebari.github.io\/<\/loc>\s*<lastmod>)[^<]+/,'$1'+'2026-12-01');
+sitemap=sitemap.replace(/(<loc>https:\/\/corradodebari.github.io\/<\/loc>\s*<lastmod>)[^<]+/,'$1'+'2026-12-02');
 write('sitemap.xml',sitemap);
 console.log('Updated '+articleCount+' paper headers. Generated 7 pages; preserved '+data.posts.length+' content links, '+data.topics.length+' topics and Google Analytics G-FKZH5GRJXL.');
 
